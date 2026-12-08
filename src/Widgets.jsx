@@ -118,17 +118,17 @@ export function EstacaoWidget({ onAbrir }) {
 }
 
 // ---------- Música: player oficial do Spotify ----------
-const idPlaylist = (url) => url.match(/playlist[/:]([A-Za-z0-9]+)/)?.[1]
+const alvoSpotify = (url) => url.match(/(playlist|album|track|artist)[/:]([A-Za-z0-9]+)/)
 
 export function MusicaWidget() {
-  const id = idPlaylist(musica.spotify || '')
+  const alvo = alvoSpotify(musica.spotify || '')
   return (
     <div className="widget widget--musica">
       <p className="widget__rotulo">Tocando no meu fone</p>
-      {id ? (
+      {alvo ? (
         <iframe
-          title="Playlist do Spotify"
-          src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
+          title="Player do Spotify"
+          src={`https://open.spotify.com/embed/${alvo[1]}/${alvo[2]}?utm_source=generator&theme=0`}
           width="100%"
           height="352"
           frameBorder="0"
