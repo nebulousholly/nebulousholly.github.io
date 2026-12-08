@@ -1,0 +1,112 @@
+// Todo o conteúdo do portfólio fica aqui. Para atualizar o site, edite este arquivo.
+
+export const perfil = {
+  nome: 'Alexsander Dias',
+  titulo: 'Analista de Dados',
+  cidade: 'Rio de Janeiro',
+  frase: 'Transformo dados operacionais em dashboards, indicadores e automações que ajudam a decidir.',
+  foto: './foto.jpg', // coloque sua foto em public/foto.jpg (sem ela, aparecem as iniciais)
+  linkedin: 'https://www.linkedin.com/in/alexsanderdias',
+  github: 'https://github.com/nebulousholly',
+  email: 'alexsanderdiascunha@gmail.com',
+  disponibilidade: 'Aberto a vagas de Analista de Dados ou BI, no Rio, híbrido ou remoto.',
+}
+
+export const sobre = [
+  'Comecei organizando planilhas como jovem aprendiz. Hoje trabalho com dados todos os dias: pego informação operacional bagunçada e transformo em dashboards e indicadores que a gestão usa para decidir.',
+  'Na DM9 Soluções Empresariais, escrevo e mantenho consultas SQL e integrações em PostgreSQL, construo relatórios em Power BI e Excel e automatizo rotinas com Python e n8n.',
+  'Em paralelo, cuido dos dados e da operação de e-commerce da BM Atacadista na Shopee, no TikTok Shop e no Mercado Livre: KPIs de vendas, ACOS e TACOS, análise de produtos e um sistema de gestão que desenvolvi para controlar vendas, estoque e margens.',
+  'Antes disso passei por infraestrutura de redes, o que me deu uma visão de ponta a ponta: do servidor ao gráfico. Estou no 7º período de Engenharia de Software na UNINTER, com conclusão em dezembro de 2026.',
+]
+
+export const competencias = [
+  { area: 'Dados e BI', itens: ['SQL', 'PostgreSQL', 'Power BI', 'Excel', 'Dashboards', 'KPIs', 'Limpeza de dados'] },
+  { area: 'Python e automação', itens: ['Python', 'n8n', 'FastAPI', 'Integração com APIs', 'Docker', 'Git'] },
+  { area: 'E-commerce', itens: ['Marketplaces', 'ACOS e TACOS', 'Gestão de estoque', 'Margens e lucro', 'Criativos'] },
+  { area: 'Web', itens: ['JavaScript', 'React', 'Next.js', 'HTML e CSS'] },
+  { area: 'Infraestrutura', itens: ['Redes', 'Zabbix', 'Firewalls', 'Virtualização', 'Suporte técnico'] },
+]
+
+// Mais recente primeiro.
+export const experiencias = [
+  {
+    cargo: 'Analista de Dados e E-commerce', empresa: 'BM Atacadista', tipo: 'Freelance',
+    inicio: '2026-08', fim: null,
+    pontos: [
+      'Acompanho os KPIs de vendas e monto relatórios para decisões de preço, estoque e investimento.',
+      'Analiso ACOS e TACOS das campanhas pagas e o desempenho de cada produto.',
+      'Desenvolvi um sistema web que centraliza vendas, estoque, margens e lucro da operação.',
+      'Monitoro as lojas na Shopee, no TikTok Shop e no Mercado Livre e produzo os criativos dos anúncios.',
+    ],
+  },
+  {
+    cargo: 'Assistente em Análise de Dados', empresa: 'DM9 Soluções Empresariais', tipo: 'Tempo integral',
+    inicio: '2026-06', fim: null,
+    pontos: [
+      'Desenvolvo e mantenho consultas SQL, bases e integrações em PostgreSQL.',
+      'Crio dashboards e relatórios gerenciais em Power BI e Excel.',
+      'Automatizo rotinas de dados com Python e n8n.',
+    ],
+  },
+  {
+    cargo: 'Estagiário em Análise de Dados', empresa: 'DM9 Soluções Empresariais', tipo: 'Estágio',
+    inicio: '2026-02', fim: '2026-06',
+    pontos: [
+      'Analisei os dados operacionais da abertura de contas de um parceiro do C6 Bank.',
+      'Estruturei bases e criei relatórios e dashboards de acompanhamento.',
+    ],
+  },
+  {
+    cargo: 'Estagiário em Redes e Infraestrutura', empresa: 'Olá Fibra', tipo: 'Estágio',
+    inicio: '2025-09', fim: '2026-02',
+    pontos: [
+      'Configurei roteadores, switches, access points e firewalls.',
+      'Monitorei a rede com Zabbix e atendi chamados de usuários.',
+    ],
+  },
+  {
+    cargo: 'Jovem Aprendiz Administrativo', empresa: 'Rio Terminais', tipo: 'Aprendiz',
+    inicio: '2024-09', fim: '2025-10',
+    pontos: ['Criei planilhas em Excel e dashboards para acompanhar indicadores, estoque e pedidos.'],
+  },
+]
+
+export const formacao = [
+  { curso: 'Bacharelado em Engenharia de Software', instituicao: 'UNINTER', inicio: '2022', conclusao: '2026-12' },
+  { curso: 'Técnico em Assistente Administrativo', instituicao: 'Senac RJ', inicio: '2024', conclusao: '2025' },
+]
+
+export const projetos = [
+  {
+    id: 'livebus', nome: 'LiveBus', ano: 2026, categoria: 'Dados abertos',
+    resumo: 'Ônibus e BRT do Rio em tempo real num mapa.',
+    problema: 'Quem pega BRT no Rio não sabe onde o próximo ônibus está nem quanto falta para chegar.',
+    solucao: 'Uma API em FastAPI consulta o GPS público da prefeitura, normaliza os dados e guarda em cache; o front-end em Next.js mostra os veículos no mapa, atualizando a cada 20 segundos, com busca de linhas e planejador de viagem.',
+    stack: ['Python', 'FastAPI', 'Next.js', 'Leaflet', 'Docker', 'GTFS'],
+    link: 'https://github.com/nebulousholly/LiveBus',
+  },
+  {
+    id: 'tcc', nome: 'Comparador de Textos', ano: 2026, categoria: 'TCC',
+    resumo: 'Compara documentos com 7 métricas de similaridade e um índice explicável.',
+    problema: 'Ferramentas de similaridade dão um número só, sem explicar de onde ele vem.',
+    solucao: 'Aplicação web que lê PDF, DOCX ou TXT, calcula 7 métricas (incluindo TF-IDF) e combina tudo num Índice Geral de Similaridade que mostra o peso de cada métrica.',
+    stack: ['Python', 'FastAPI', 'React', 'TF-IDF', 'NLP'],
+    link: 'https://github.com/nebulousholly/Comparador-de-Textos---TCC',
+  },
+  {
+    id: 'redija', nome: 'Redija', ano: 2025, categoria: 'NLP',
+    resumo: 'Assistente para a redação do ENEM com 90% de precisão, sem API paga.',
+    problema: 'Estudantes precisam de retorno sobre a redação do ENEM, e as ferramentas com IA costumam ser pagas.',
+    solucao: 'Assistente em Python que usa recuperação de informação para orientar a redação, com Precisão@1 de 90% e sem depender de API paga.',
+    stack: ['Python', 'Recuperação de informação', 'NLP'],
+    link: 'https://github.com/nebulousholly/redija',
+  },
+  {
+    id: 'vendas', nome: 'Dashboard de vendas', ano: 2025, categoria: 'BI',
+    resumo: 'Metas, ranking de vendedores e canais de conversão num painel diário.',
+    problema: 'A equipe comercial acompanhava metas em planilhas soltas, sem ver o dia em tempo real.',
+    solucao: 'Painel com meta, realizado e faltante do dia, ranking diário e mensal de vendedores, canais de conversão e gráficos por dia, consultando APIs externas e um banco PostgreSQL.',
+    stack: ['Python', 'PostgreSQL', 'JavaScript', 'HTML e CSS'],
+    link: null,
+  },
+]
