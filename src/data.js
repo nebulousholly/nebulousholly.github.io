@@ -128,21 +128,21 @@ export const certificados = [
   { nome: 'Técnico em Assistente Administrativo', emissor: 'Senac RJ', ano: 2025, link: null },
 ]
 
-// Minha stack, por área. 'logo' = nome do ícone (simple-icons); sem logo, aparece a sigla na cor.
+// Minha stack, por área. 'logo' = arquivo em public/stack/<logo>.svg.
 // 'onde' = onde usei (experiências, projetos ou faculdade).
 export const minhaStack = [
   {
     area: 'Dados e BI',
     itens: [
-      { nome: 'SQL', sigla: 'SQL', cor: '#336791', onde: ['DM9', 'Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'SQL', logo: 'sql', onde: ['DM9', 'Dashboard de vendas', 'Este portfólio'] },
       { nome: 'PostgreSQL', logo: 'postgresql', onde: ['DM9', 'Dashboard de vendas'] },
       { nome: 'SQLite', logo: 'sqlite', onde: ['Este portfólio'] },
-      { nome: 'Power BI', sigla: 'BI', cor: '#E8B400', onde: ['DM9'] },
-      { nome: 'Excel', sigla: 'X', cor: '#217346', onde: ['DM9', 'Rio Terminais'] },
+      { nome: 'Power BI', logo: 'powerbi', onde: ['DM9'] },
+      { nome: 'Excel', logo: 'excel', onde: ['DM9', 'Rio Terminais'] },
       { nome: 'Pandas', logo: 'pandas', onde: ['Faculdade'] },
       { nome: 'NumPy', logo: 'numpy', onde: ['Faculdade'] },
       { nome: 'Jupyter', logo: 'jupyter', onde: ['Faculdade'] },
-      { nome: 'Matplotlib', sigla: 'Mp', cor: '#11557C', onde: ['Faculdade'] },
+      { nome: 'Matplotlib', logo: 'matplotlib', onde: ['Faculdade'] },
     ],
   },
   {
@@ -151,7 +151,7 @@ export const minhaStack = [
       { nome: 'Python', logo: 'python', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas'] },
       { nome: 'n8n', logo: 'n8n', onde: ['DM9'] },
       { nome: 'FastAPI', logo: 'fastapi', onde: ['LiveBus', 'Comparador de Textos'] },
-      { nome: 'APIs REST', logo: 'openapiinitiative', onde: ['DM9', 'LiveBus', 'Dashboard de vendas'] },
+      { nome: 'APIs REST', logo: 'openapi', onde: ['DM9', 'LiveBus', 'Dashboard de vendas'] },
       { nome: 'scikit-learn (TF-IDF)', logo: 'scikitlearn', onde: ['Comparador de Textos'] },
     ],
   },
@@ -161,8 +161,8 @@ export const minhaStack = [
       { nome: 'JavaScript', logo: 'javascript', onde: ['Dashboard de vendas', 'Este portfólio'] },
       { nome: 'TypeScript', logo: 'typescript', onde: ['Faculdade', 'Projetos pessoais'] },
       { nome: 'React', logo: 'react', onde: ['Comparador de Textos', 'Este portfólio'] },
-      { nome: 'Next.js', logo: 'nextdotjs', onde: ['LiveBus'] },
-      { nome: 'Node.js', logo: 'nodedotjs', onde: ['Faculdade', 'Projetos pessoais'] },
+      { nome: 'Next.js', logo: 'nextjs', onde: ['LiveBus'] },
+      { nome: 'Node.js', logo: 'nodejs', onde: ['Faculdade', 'Projetos pessoais'] },
       { nome: 'Prisma', logo: 'prisma', onde: ['Faculdade', 'Projetos pessoais'] },
       { nome: 'HTML e CSS', logo: 'html5', onde: ['Dashboard de vendas', 'Este portfólio'] },
       { nome: 'Leaflet', logo: 'leaflet', onde: ['LiveBus', 'Este portfólio'] },
@@ -175,21 +175,21 @@ export const minhaStack = [
       { nome: 'GitHub', logo: 'github', onde: ['Todos os projetos'] },
       { nome: 'GitHub Actions', logo: 'githubactions', onde: ['Este portfólio'] },
       { nome: 'Docker', logo: 'docker', onde: ['LiveBus'] },
-      { nome: 'Zabbix', sigla: 'Z', cor: '#D40000', onde: ['Olá Fibra'] },
+      { nome: 'Zabbix', logo: 'zabbix', onde: ['Olá Fibra'] },
     ],
   },
   {
     area: 'Engenharia de software',
     itens: [
       { nome: 'UML', logo: 'uml', onde: ['Faculdade'] },
-      { nome: 'Scrum', logo: 'scrumalliance', onde: ['Faculdade'] },
+      { nome: 'Scrum', logo: 'scrum', onde: ['Faculdade'] },
     ],
   },
   {
     area: 'E-commerce',
     itens: [
       { nome: 'Shopee', logo: 'shopee', onde: ['BM Atacadista'] },
-      { nome: 'Mercado Livre', sigla: 'ML', cor: '#2D3277', fundo: '#FFE600', onde: ['BM Atacadista'] },
+      { nome: 'Mercado Livre', logo: 'mercadolivre', onde: ['BM Atacadista'] },
       { nome: 'TikTok Shop', logo: 'tiktok', onde: ['BM Atacadista'] },
     ],
   },

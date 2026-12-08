@@ -789,13 +789,6 @@ a.contato__linha:hover { border-color: var(--acento); }
 .lista-stack__grupo h3 { margin: 1.3rem 0 0.4rem 0.9rem !important; font-size: 0.78rem; font-weight: 600; color: var(--tinta-2); }
 .lista-stack__grupo ul { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04); overflow: hidden; }
 .lista-stack__grupo li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.9rem; min-height: 2.6rem; position: relative; }
-.lista-stack__grupo li + li::before { content: ''; position: absolute; top: 0; left: 3.05rem; right: 0; height: 1px; background: rgba(0, 0, 0, 0.07); }
-.lista-stack__logo { flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
-.lista-stack__logo svg { width: 15px; height: 15px; }
-.lista-stack__logo b { font-size: 0.62rem; font-weight: 800; letter-spacing: -0.02em; }
+.lista-stack__grupo li + li::before { content: ''; position: absolute; top: 0; left: 2.95rem; right: 0; height: 1px; background: rgba(0, 0, 0, 0.07); }
+.lista-stack__logo { flex: none; width: 24px; height: 24px; object-fit: contain; }
 .lista-stack__nome { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 500; }
-.lista-stack__onde { flex: 0 1 auto; min-width: 0; text-align: right; font-size: 0.78rem; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
-@container (max-width: 460px) {
-  .lista-stack__grupo li { flex-wrap: wrap; row-gap: 0.1rem; }
-  .lista-stack__onde { flex-basis: 100%; text-align: left; padding-left: calc(26px + 0.75rem); max-width: none; white-space: normal; }
-}
