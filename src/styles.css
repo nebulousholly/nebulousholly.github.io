@@ -815,3 +815,25 @@ a.contato__linha:hover { border-color: var(--acento); }
 /* Música: o player ocupa a largura toda do widget para o botão de play nunca ser cortado */
 .widget--musica { padding: 0.85rem 0.4rem 0.4rem; }
 .widget--musica > :not(.musica__moldura) { padding-left: 0.6rem; }
+
+/* ---------- Estudando agora ---------- */
+.estudos { max-width: 600px; margin: 0 auto; }
+.estudos h2 { margin: 0; }
+.estudos__lista { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.8rem; }
+.estudo { display: flex; gap: 1rem; padding: 1.1rem 1.2rem; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04); }
+.estudo--dados { --c: #2F6FB0; --c-fundo: #E8F0FA; }
+.estudo--automacao { --c: #C26A12; --c-fundo: #FBEFE1; }
+.estudo__icone { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--c); background: var(--c-fundo); }
+.estudo__icone svg { width: 24px; height: 24px; }
+.estudo__corpo { min-width: 0; flex: 1; }
+.estudo__topo { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.estudo__tipo { font-size: 0.74rem; font-weight: 600; color: var(--c); }
+.estudo__status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: #1E7A3C; background: #E6F4EA; padding: 0.12rem 0.55rem; border-radius: 999px; }
+.estudo__status i { width: 6px; height: 6px; border-radius: 50%; background: #2DA44E; }
+.estudo h3 { margin: 0.25rem 0 0; font-size: 1.02rem; }
+.estudo p { margin: 0.3rem 0 0 !important; font-size: 0.85rem; color: var(--tinta-2); line-height: 1.45; }
+.estudo__temas { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.estudo__temas li { font-size: 0.72rem; padding: 0.18rem 0.6rem; border-radius: 999px; background: #F2F2EF; color: var(--tinta); }
+@container (max-width: 440px) {
+  .estudo { flex-direction: column; gap: 0.7rem; }
+}

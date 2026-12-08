@@ -197,8 +197,16 @@ export const minhaStack = [
 
 // App Estudando agora.
 export const estudos = [
-  { titulo: 'Pós-graduação em Ciência de Dados', texto: 'Em andamento. Aprofundando estatística, machine learning e engenharia de dados, para levar a análise do relatório à previsão.' },
-  { titulo: 'Técnico em Automação Industrial', texto: 'Em andamento. Sensores, controladores e sistemas industriais: de onde vêm boa parte dos dados que uma operação gera.' },
+  {
+    titulo: 'Pós-graduação em Ciência de Dados', tipo: 'Pós-graduação', icone: 'dados',
+    texto: 'Para ir além do relatório: usar os dados para prever o que vem depois.',
+    temas: ['Estatística', 'Machine learning', 'Engenharia de dados', 'Python'],
+  },
+  {
+    titulo: 'Técnico em Automação Industrial', tipo: 'Curso técnico', icone: 'automacao',
+    texto: 'Entender de onde vêm os dados de uma operação: sensores, controladores e sistemas industriais.',
+    temas: ['Sensores', 'CLP', 'Sistemas supervisórios', 'Redes industriais'],
+  },
 ]
 
 // Posts do LinkedIn.

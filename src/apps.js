@@ -24,7 +24,7 @@ export const APPS = [
   { id: 'curriculo', nome: 'Currículo', titulo: 'Currículo', Comp: Curriculo, w: 700, h: 620 },
   { id: 'certificados', nome: 'Certificados', titulo: 'Certificados', Comp: Certificados, w: 520, h: 420, noDock: true },
   { id: 'stack', nome: 'Stack', titulo: 'Stack', Comp: Stack, w: 640, h: 620, noDock: true },
-  { id: 'estudos', nome: 'Estudando agora', titulo: 'Estudando agora', Comp: Estudos, w: 640, h: 420, noDock: true },
+  { id: 'estudos', nome: 'Estudando agora', titulo: 'Estudando agora', Comp: Estudos, w: 640, h: 440, noDock: true },
   // guardado por enquanto:   { id: 'posts', nome: 'Posts', titulo: 'Posts', Comp: Posts, w: 520, h: 420, noDock: true },
   { id: 'terminal', nome: 'Terminal SQL', titulo: 'Terminal SQL', Comp: Terminal, w: 720, h: 480 },
   { id: 'livebus', nome: 'LiveBus', titulo: 'LiveBus', Comp: LiveBus, w: 1040, h: 640 },
