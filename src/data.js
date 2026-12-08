@@ -166,4 +166,4 @@ export const minhaEstacao = { linha: '17', estacao: 'Parque São Paulo' }
 
 // Widget de música: cole aqui o link de uma playlist pública do Spotify
 // (Compartilhar > Copiar link da playlist). Vazio = widget mostra o aviso.
-export const musica = { spotify: '' }
+export const musica = { spotify: 'https://open.spotify.com/playlist/6BTAtkNwPOg8XfLIEEpw4W' }
