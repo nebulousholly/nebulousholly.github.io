@@ -1,90 +1,85 @@
 import { useState } from 'react'
 import { etapas } from '../data'
 
-// O caminho do dado, da coleta à decisão. Cheio = já usei; tracejado = no radar.
-export default function Stack() {
-  const [filtro, setFiltro] = useState('todas')
-  const [sel, setSel] = useState(null)
+// Tabela periódica dos dados: cada ferramenta é um "elemento", colorido pela etapa.
+// Cheio = já usei; apagado = no radar.
+const todas = etapas.flatMap((e) => e.ferramentas.map((f) => ({ ...f, etapa: e })))
+todas.forEach((f, i) => { f.n = i + 1 })
+const usadas = todas.filter((f) => f.onde.length)
 
-  const todas = etapas.flatMap((e) => e.ferramentas)
-  const usadas = todas.filter((f) => f.onde.length)
-  const atual = sel && todas.find((f) => f.nome === sel)
+function Elemento({ f, grande, sel, onClick }) {
+  const uso = f.onde.length > 0
+  const Tag = onClick ? 'button' : 'div'
+  return (
+    <Tag
+      className={`elem${uso ? ' is-uso' : ''}${grande ? ' elem--grande' : ''}${sel ? ' is-sel' : ''}`}
+      style={{ '--c': f.etapa.cor }}
+      onClick={onClick}
+      aria-pressed={onClick ? sel : undefined}
+      aria-label={onClick ? `${f.nome}${uso ? `, usei em ${f.onde.length} lugares` : ', no radar'}` : undefined}
+    >
+      <span className="elem__n">{f.n}</span>
+      {uso && <span className="elem__uso">{f.onde.length}</span>}
+      <span className="elem__sim">{f.sim}</span>
+      <span className="elem__nome">{f.nome}</span>
+    </Tag>
+  )
+}
+
+export default function Stack() {
+  const [etapa, setEtapa] = useState('todas')
+  const [soUso, setSoUso] = useState(false)
+  const [sel, setSel] = useState('Python')
+
+  const lista = todas.filter((f) => (etapa === 'todas' || f.etapa.id === etapa) && (!soUso || f.onde.length))
+  const atual = todas.find((f) => f.nome === sel)
 
   return (
-    <div className="pilha">
-      <header className="pilha__cab">
+    <div className="tabela">
+      <header className="tabela__cab">
         <div>
           <h2>Stack de dados</h2>
-          <p className="cab__sub">O caminho do dado, da coleta à decisão, e onde já usei cada ferramenta.</p>
+          <p className="cab__sub">{usadas.length} de {todas.length} ferramentas de analista de dados já estão no meu dia a dia.</p>
         </div>
-        <div className="seg" role="group" aria-label="Mostrar">
-          <button aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')}>Mapa completo</button>
-          <button aria-pressed={filtro === 'uso'} onClick={() => setFiltro('uso')}>Só o que uso</button>
-        </div>
+        <label className="tabela__so">
+          <input type="checkbox" checked={soUso} onChange={(e) => setSoUso(e.target.checked)} />
+          Só o que uso
+        </label>
       </header>
 
-      <div className="pilha__resumo">
-        <p><strong>{usadas.length}</strong> de {todas.length} ferramentas do mapa já estão no meu dia a dia ou nos meus projetos.</p>
-        <div className="pilha__trilho" aria-hidden="true">
-          {etapas.map((e) => {
-            const u = e.ferramentas.filter((f) => f.onde.length).length
-            return (
-              <span key={e.id} style={{ flexGrow: e.ferramentas.length }} title={`${e.nome}: ${u} de ${e.ferramentas.length}`}>
-                <i style={{ width: `${(u / e.ferramentas.length) * 100}%` }} />
-              </span>
-            )
-          })}
-        </div>
-        <p className="pilha__legenda"><i className="is-uso" /> Já uso <i /> No radar</p>
+      <div className="tabela__etapas" role="group" aria-label="Etapa">
+        <button aria-pressed={etapa === 'todas'} onClick={() => setEtapa('todas')}>Todas</button>
+        {etapas.map((e) => (
+          <button key={e.id} aria-pressed={etapa === e.id} style={{ '--c': e.cor }} onClick={() => setEtapa(e.id)}>
+            <i aria-hidden="true" />{e.nome}
+          </button>
+        ))}
       </div>
 
-      <ol className="pilha__etapas">
-        {etapas.map((e, n) => {
-          const lista = filtro === 'uso' ? e.ferramentas.filter((f) => f.onde.length) : e.ferramentas
-          if (!lista.length) return null
-          const u = e.ferramentas.filter((f) => f.onde.length).length
-          return (
-            <li key={e.id} className="etapa">
-              <div className="etapa__cab">
-                <span className="etapa__num">{n + 1}</span>
-                <div>
-                  <h3>{e.nome}</h3>
-                  <p className="cab__sub">{e.resumo}</p>
-                </div>
-                <span className="etapa__conta">{u} de {e.ferramentas.length}</span>
-              </div>
-              <ul className="etapa__ferramentas">
-                {lista.map((f) => (
-                  <li key={f.nome}>
-                    <button
-                      className={`ferr${f.onde.length ? ' is-uso' : ''}${sel === f.nome ? ' is-sel' : ''}`}
-                      aria-pressed={sel === f.nome}
-                      onClick={() => setSel(sel === f.nome ? null : f.nome)}
-                    >
-                      {f.nome}
-                      {f.onde.length > 0 && <small>{f.onde.length}</small>}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          )
-        })}
-      </ol>
+      <div className="tabela__corpo">
+        <div className="tabela__grade">
+          {lista.map((f) => <Elemento key={f.nome} f={f} sel={sel === f.nome} onClick={() => setSel(f.nome)} />)}
+        </div>
 
-      <footer className={`pilha__detalhe${atual ? ' is-aberto' : ''}`} aria-live="polite">
-        {atual ? (
-          <>
-            <strong>{atual.nome}</strong>
-            <p>{atual.desc}</p>
-            <p className="pilha__onde">
-              {atual.onde.length ? <>Usei em: {atual.onde.join(', ')}</> : 'No radar: ainda não usei em trabalho ou projeto.'}
-            </p>
-          </>
-        ) : (
-          <p className="cab__sub">Clique numa ferramenta para ver o que ela faz e onde usei.</p>
+        {atual && (
+          <aside className="tabela__ficha" style={{ '--c': atual.etapa.cor }}>
+            <Elemento f={atual} grande />
+            <div>
+              <p className="tabela__etapa">{atual.etapa.nome}</p>
+              <h3>{atual.nome}</h3>
+              <p>{atual.desc}</p>
+              {atual.onde.length ? (
+                <>
+                  <p className="tabela__rotulo">Onde usei</p>
+                  <ul className="tabela__onde">{atual.onde.map((o) => <li key={o}>{o}</li>)}</ul>
+                </>
+              ) : (
+                <p className="tabela__radar">No radar: ainda não usei em trabalho ou projeto.</p>
+              )}
+            </div>
+          </aside>
         )}
-      </footer>
+      </div>
     </div>
   )
 }
