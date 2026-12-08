@@ -4,6 +4,7 @@ import LockScreen from './LockScreen'
 import Desktop from './Desktop'
 import Mobile from './Mobile'
 import { temaPorId } from './temas'
+import { Sistema } from './contexto'
 
 const consulta = '(max-width: 760px)'
 
@@ -17,6 +18,8 @@ export default function App() {
   const [fase, setFase] = useState(() => (new URLSearchParams(location.search).has('entrar') ? 'desktop' : 'lock'))
   const [temaId, setTemaId] = useState(lerTema)
   const [comJanela, setComJanela] = useState(false)
+  const [fundo, setFundoEstado] = useState(() => { try { return localStorage.getItem('fundo') } catch { return null } })
+  const setFundo = useCallback((f) => { setFundoEstado(f); try { f ? localStorage.setItem('fundo', f) : localStorage.removeItem('fundo') } catch { /* modo privado */ } }, [])
   const tema = temaPorId[temaId]
 
   useEffect(() => {
@@ -43,13 +46,15 @@ export default function App() {
 
   const bloquear = useCallback(() => { setComJanela(false); setFase('lock') }, [])
 
-  if (celular) return (<><Wallpaper tema={tema} /><Mobile tema={tema} setTema={setTemaId} /></>)
+  const sistema = { tema, setTema: setTemaId, fundo, setFundo, abrir: () => {} }
+
+  if (celular) return (<Sistema.Provider value={sistema}><Wallpaper tema={tema} foto={fundo} /><Mobile /></Sistema.Provider>)
 
   return (
-    <>
-      <Wallpaper tema={tema} desfocado={fase === 'desktop' && comJanela} />
+    <Sistema.Provider value={sistema}>
+      <Wallpaper tema={tema} foto={fundo} desfocado={fase === 'desktop' && comJanela} />
       {fase !== 'desktop' && <LockScreen onEntrar={entrar} saindo={fase === 'saindo'} />}
       {fase !== 'lock' && <Desktop tema={tema} setTema={setTemaId} onBloquear={bloquear} onJanelas={setComJanela} />}
-    </>
+    </Sistema.Provider>
   )
 }

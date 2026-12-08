@@ -7,8 +7,9 @@ import { ClimaWidget, NumerosWidget, TemaWidget } from './Widgets'
 import { perfil } from './data'
 import useRelogio from './useRelogio'
 import Avatar from './Avatar'
+import { Sistema, useSistema } from './contexto'
 
-let zTopo = 10
+let zTopo = 1000 // acima do véu (900) que desfoca o fundo
 
 function posicaoInicial(app, n) {
   const w = Math.min(app.w, window.innerWidth - 24)
@@ -55,6 +56,7 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
   const [selecionado, setSelecionado] = useState(null)
   const [menu, setMenu] = useState(null)
   const corpo = useRef(null)
+  const sistema = useSistema()
 
   const abrir = useCallback((id) => {
     setJanelas((js) => {
@@ -103,6 +105,7 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
   }
 
   return (
+    <Sistema.Provider value={{ ...sistema, abrir }}>
     <div className="desktop">
       <header className="menubar">
         <span className="menubar__marca"><Logo /> {perfil.nome}</span>
@@ -129,7 +132,7 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
           </section>
 
           <ul className="icones" aria-label="Aplicativos. Clique duas vezes para abrir.">
-            {APPS.map((a) => (
+            {APPS.filter((a) => a.id !== 'lixeira').map((a) => (
               <li key={a.id}>
                 <button
                   className={`icone${selecionado === a.id ? ' is-sel' : ''}`}
@@ -173,13 +176,19 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
       ))}
 
       <nav className="dock" aria-label="Dock">
-        {APPS.map((a) => (
+        {APPS.filter((a) => !a.noDock).map((a) => (
           <button key={a.id} className={`dock__item${janelas[a.id] ? ' is-aberto' : ''}`} onClick={() => abrir(a.id)} aria-label={`Abrir ${a.nome}`}>
             {icones[a.id]}
             <span className="dock__dica" aria-hidden="true">{a.nome}</span>
           </button>
         ))}
+        <span className="dock__sep" aria-hidden="true" />
+        <button className={`dock__item${janelas.lixeira ? ' is-aberto' : ''}`} onClick={() => abrir('lixeira')} aria-label="Abrir Lixeira">
+          {icones.lixeira}
+          <span className="dock__dica" aria-hidden="true">Lixeira</span>
+        </button>
       </nav>
     </div>
+    </Sistema.Provider>
   )
 }

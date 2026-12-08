@@ -5,12 +5,14 @@ import { BrtWidget } from './apps/Brt'
 import { perfil } from './data'
 import Avatar from './Avatar'
 import useRelogio from './useRelogio'
+import { Sistema, useSistema } from './contexto'
 
 // No celular: tela inicial com grade de apps; cada app abre em tela cheia.
 export default function Mobile() {
   const agora = useRelogio()
   const [aberto, setAberto] = useState(null)
   const app = aberto && appPorId[aberto]
+  const sistema = useSistema()
 
   useEffect(() => {
     if (!aberto) return
@@ -54,7 +56,7 @@ export default function Mobile() {
             <button className="mobile__voltar" onClick={() => window.history.back()}>Voltar</button>
             <h2>{app.titulo}</h2>
           </header>
-          <div className="mobile__conteudo"><app.Comp /></div>
+          <div className="mobile__conteudo"><Sistema.Provider value={{ ...sistema, abrir: setAberto }}><app.Comp abrir={setAberto} /></Sistema.Provider></div>
         </section>
       )}
     </div>

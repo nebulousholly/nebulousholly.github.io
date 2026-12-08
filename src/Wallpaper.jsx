@@ -65,7 +65,7 @@ function pintar(canvas, tema) {
   ctx.putImageData(img, 0, 0)
 }
 
-export default function Wallpaper({ tema, desfocado = false }) {
+export default function Wallpaper({ tema, foto = null, desfocado = false }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -80,6 +80,7 @@ export default function Wallpaper({ tema, desfocado = false }) {
   return (
     <div className={`wallpaper${desfocado ? ' is-desfocado' : ''}`} aria-hidden="true">
       <canvas ref={ref} />
+      {foto && <img className="wallpaper__foto" src={foto} alt="" />}
       <div className="wallpaper__grao" />
     </div>
   )

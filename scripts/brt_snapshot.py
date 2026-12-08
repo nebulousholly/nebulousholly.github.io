@@ -54,6 +54,16 @@ def resumir(veiculos: list[dict]) -> dict:
     em_movimento = [v for v in validos if v["vel"] > 3]
     # Linha "0" ou vazia = veículo sem serviço atribuído (garagem, deslocamento).
     por_linha = Counter(v["linha"] for v in validos if v["linha"] not in ("0", "", "?"))
+    linhas = []
+    for linha, n in por_linha.most_common():
+        vs = [v for v in validos if v["linha"] == linha]
+        mov = [v["vel"] for v in vs if v["vel"] > 3]
+        linhas.append({
+            "linha": linha,
+            "veiculos": n,
+            "em_movimento": len(mov),
+            "velocidade_media_kmh": round(statistics.mean(mov), 1) if mov else 0,
+        })
     return {
         "atualizado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "fonte": API,
@@ -63,8 +73,9 @@ def resumir(veiculos: list[dict]) -> dict:
         "linhas_ativas": len(por_linha),
         "velocidade_media_kmh": round(statistics.mean(v["vel"] for v in em_movimento), 1) if em_movimento else 0,
         "top_linhas": [{"linha": l, "veiculos": n} for l, n in por_linha.most_common(5)],
-        # Pontos arredondados (≈100 m) para o minimapa: [lat, lon, em_movimento]
-        "pontos": [[round(v["lat"], 3), round(v["lon"], 3), 1 if v["vel"] > 3 else 0] for v in validos],
+        "linhas": linhas,
+        # Pontos arredondados (≈100 m) para o mapa: [lat, lon, velocidade, linha]
+        "pontos": [[round(v["lat"], 3), round(v["lon"], 3), round(v["vel"]), v["linha"]] for v in validos],
     }
 
 

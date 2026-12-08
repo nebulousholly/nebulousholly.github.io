@@ -111,3 +111,52 @@ export const projetos = [
     link: null,
   },
 ]
+
+// Idiomas (como estão no LinkedIn).
+export const idiomas = [
+  { idioma: 'Português', nivel: 'Fluente ou nativo' },
+  { idioma: 'Inglês', nivel: 'Intermediário' },
+]
+
+// Fotos do app Fotos. Coloque os arquivos em public/fotos/ e liste aqui.
+// Exemplo: { src: './fotos/setup.jpg', legenda: 'Meu setup de estudos' }
+export const fotos = []
+
+// Certificados e diplomas. Acrescente os cursos que você concluir.
+// Exemplo: { nome: 'Formação SQL', emissor: 'DIO', ano: 2025, link: 'https://...' }
+export const certificados = [
+  { nome: 'Técnico em Assistente Administrativo', emissor: 'Senac RJ', ano: 2025, link: null },
+]
+
+// Onde usei cada ferramenta (tirado das experiências e dos projetos).
+export const stack = [
+  { nome: 'SQL', area: 'Dados', onde: ['DM9', 'Dashboard de vendas'] },
+  { nome: 'PostgreSQL', area: 'Dados', onde: ['DM9', 'Dashboard de vendas'] },
+  { nome: 'Power BI', area: 'Dados', onde: ['DM9'] },
+  { nome: 'Excel', area: 'Dados', onde: ['DM9', 'Rio Terminais'] },
+  { nome: 'Python', area: 'Código', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas'] },
+  { nome: 'n8n', area: 'Automação', onde: ['DM9'] },
+  { nome: 'FastAPI', area: 'Código', onde: ['LiveBus', 'Comparador de Textos'] },
+  { nome: 'JavaScript', area: 'Código', onde: ['Dashboard de vendas', 'Este portfólio'] },
+  { nome: 'React', area: 'Código', onde: ['Comparador de Textos', 'Este portfólio'] },
+  { nome: 'Next.js', area: 'Código', onde: ['LiveBus'] },
+  { nome: 'Docker', area: 'Infra', onde: ['LiveBus'] },
+  { nome: 'Zabbix', area: 'Infra', onde: ['Olá Fibra'] },
+  { nome: 'Marketplaces', area: 'E-commerce', onde: ['BM Atacadista'] },
+  { nome: 'ACOS e TACOS', area: 'E-commerce', onde: ['BM Atacadista'] },
+]
+
+// App Estudando agora.
+export const estudos = [
+  { titulo: 'Engenharia de Software', texto: 'Bacharelado na UNINTER, 7º período, com conclusão prevista para dezembro de 2026.' },
+  { titulo: 'TCC: Comparador de Textos', texto: 'Aplicação que compara documentos com 7 métricas de similaridade e um índice que explica o peso de cada uma.' },
+]
+
+// Posts do LinkedIn.
+export const posts = [
+  {
+    titulo: 'Dashboard de vendas',
+    resumo: 'Como montei um painel com meta, realizado e faltante do dia, ranking de vendedores e canais de conversão.',
+    link: 'https://www.linkedin.com/in/alexsanderdias/recent-activity/all/',
+  },
+]

@@ -77,6 +77,96 @@ export const icones = {
       <path d="M7 50l18-15M57 50L39 35" stroke="#fff" strokeOpacity=".5" strokeWidth="2" />
     </Svg>
   ),
+  curriculo: (
+    <Svg id="curriculo">
+      <path d="M14 5h26l12 12v40a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#FBFBFA" stroke="#D7D7D3" />
+      <path d="M40 5v9a3 3 0 0 0 3 3h9" fill="#ECECE8" stroke="#D7D7D3" />
+      <path d="M18 22h22M18 27h26M18 32h20M18 37h24" stroke="#C9CDD2" strokeWidth="2" strokeLinecap="round" />
+      <rect x="8" y="42" width="26" height="12" rx="3" fill="#E0463A" />
+      <text x="21" y="51" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fff" fontFamily="system-ui">CV</text>
+    </Svg>
+  ),
+  certificados: (
+    <Svg id="certificados">
+      <rect x="6" y="11" width="52" height="38" rx="3" fill="#FFFDF5" stroke="#E3D7B0" />
+      <rect x="10" y="15" width="44" height="30" rx="1.5" fill="none" stroke="#E8C66A" strokeWidth="1.5" />
+      <path d="M17 23h30M20 29h24M22 35h14" stroke="#C9B37E" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="44" cy="44" r="8" fill="#E2A21B" stroke="#fff" strokeWidth="1.5" />
+      <path d="M39 50l-2 9 5-3 3 4 1-8M49 50l2 9-5-3" fill="#C9851A" />
+      <path d="M40.5 44l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  ),
+  stack: (
+    <Svg id="stack">
+      <defs><linearGradient id="stk-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8E8E93" /><stop offset="1" stopColor="#5A5A5F" /></linearGradient></defs>
+      <rect x="5" y="5" width="54" height="54" rx="13" fill="url(#stk-a)" />
+      {[[18, 30], [32, 18], [46, 38]].map(([x, y]) => (
+        <g key={x}><path d={`M${x} 14v36`} stroke="#3A3A3C" strokeWidth="3" strokeLinecap="round" /><rect x={x - 5} y={y - 3} width="10" height="7" rx="2" fill="#F2F2F7" /></g>
+      ))}
+    </Svg>
+  ),
+  estudos: (
+    <Svg id="estudos">
+      <rect x="9" y="5" width="46" height="54" rx="6" fill="#FFF7D6" stroke="#E7D48C" />
+      <path d="M9 11a6 6 0 0 1 6-6h34a6 6 0 0 1 6 6v6H9z" fill="#F7C744" />
+      <path d="M16 27h32M16 34h32M16 41h24M16 48h18" stroke="#D8C27A" strokeWidth="2" strokeLinecap="round" />
+    </Svg>
+  ),
+  posts: (
+    <Svg id="posts">
+      <rect x="8" y="6" width="44" height="52" rx="4" fill="#FBFBFA" stroke="#D7D7D3" />
+      <rect x="14" y="12" width="32" height="14" rx="2" fill="#0A66C2" opacity=".9" />
+      <path d="M14 33h32M14 39h26M14 45h20" stroke="#C9CDD2" strokeWidth="2" strokeLinecap="round" />
+      <path d="M41 52l13-13 4 4-13 13-6 2z" fill="#F0A93B" stroke="#B8761A" strokeWidth="1.2" strokeLinejoin="round" />
+    </Svg>
+  ),
+  livebus: (
+    <Svg id="livebus">
+      <rect x="5" y="5" width="54" height="54" rx="13" fill="#F4F7F6" stroke="#D5DCDA" />
+      <path d="M5 40c12-4 16-16 28-14s14 12 26 6" fill="none" stroke="#9FD8C9" strokeWidth="5" />
+      <path d="M5 22c14 2 20 14 34 10" fill="none" stroke="#C7DDF5" strokeWidth="4" />
+      <path d="M32 46s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z" fill="#E0463A" />
+      <circle cx="32" cy="27" r="4.5" fill="#fff" />
+    </Svg>
+  ),
+  fotos: (
+    <Svg id="fotos">
+      <rect x="5" y="5" width="54" height="54" rx="13" fill="#fff" stroke="#E0E0DC" />
+      {['#F2625A', '#F6A23B', '#F6D63B', '#5FC753', '#3FB8D8', '#4E7BE8', '#9B5DE5', '#E8569A'].map((c, i) => (
+        <ellipse key={c} cx="32" cy="20" rx="6" ry="11" fill={c} opacity=".85" transform={`rotate(${i * 45} 32 32)`} style={{ mixBlendMode: 'multiply' }} />
+      ))}
+    </Svg>
+  ),
+  fundo: (
+    <Svg id="fundo">
+      <defs>
+        <linearGradient id="fdo-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F3D38A" /><stop offset="1" stopColor="#E0B04F" /></linearGradient>
+        <linearGradient id="fdo-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F8E1A6" /><stop offset="1" stopColor="#EDC266" /></linearGradient>
+      </defs>
+      <path d="M5 15a4 4 0 0 1 4-4h15l5 5h26a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="url(#fdo-a)" />
+      <path d="M5 23a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="url(#fdo-b)" />
+      <path d="M13 46c6-8 10-4 14-9s8-6 12 0 8 6 12 2" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity=".8" />
+    </Svg>
+  ),
+  config: (
+    <Svg id="config">
+      <defs><linearGradient id="cfg-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A2A2A7" /><stop offset="1" stopColor="#6C6C71" /></linearGradient></defs>
+      <rect x="5" y="5" width="54" height="54" rx="13" fill="url(#cfg-a)" />
+      <g transform="translate(32 32)">
+        {[...Array(8)].map((_, i) => <rect key={i} x="-4" y="-20" width="8" height="9" rx="2" fill="#3A3A3C" transform={`rotate(${i * 45})`} />)}
+        <circle r="14" fill="#3A3A3C" /><circle r="9" fill="#D1D1D6" /><circle r="4" fill="#3A3A3C" />
+      </g>
+    </Svg>
+  ),
+  lixeira: (
+    <Svg id="lixeira">
+      <path d="M14 16h36l-3.5 40a4 4 0 0 1-4 3.6H21.5a4 4 0 0 1-4-3.6z" fill="#E9EEF2" stroke="#B8C2CB" />
+      <path d="M22 22l1.5 31M32 22v31M42 22l-1.5 31" stroke="#B8C2CB" strokeWidth="2" strokeLinecap="round" />
+      <rect x="11" y="10" width="42" height="7" rx="3" fill="#DCE3E9" stroke="#B8C2CB" />
+      <rect x="24" y="5" width="13" height="8" rx="2" fill="#1F9D55" transform="rotate(-12 30 9)" />
+      <rect x="31" y="4" width="11" height="9" rx="2" fill="#F0A93B" transform="rotate(10 36 8)" />
+    </Svg>
+  ),
 }
 
 const I = ({ d, children }) => (
