@@ -197,8 +197,8 @@ export const minhaStack = [
 
 // App Estudando agora.
 export const estudos = [
-  { titulo: 'Engenharia de Software', texto: 'Bacharelado concluído na UNINTER em 2026. O diploma está em emissão.' },
-  { titulo: 'TCC: Comparador de Textos', texto: 'Aplicação que compara documentos com 7 métricas de similaridade e um índice que explica o peso de cada uma.' },
+  { titulo: 'Pós-graduação em Ciência de Dados', texto: 'Em andamento. Aprofundando estatística, machine learning e engenharia de dados, para levar a análise do relatório à previsão.' },
+  { titulo: 'Técnico em Automação Industrial', texto: 'Em andamento. Sensores, controladores e sistemas industriais: de onde vêm boa parte dos dados que uma operação gera.' },
 ]
 
 // Posts do LinkedIn.
