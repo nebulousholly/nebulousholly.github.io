@@ -691,7 +691,6 @@ a.contato__linha:hover { border-color: var(--acento); }
   .estacao__lado { margin-top: 0; grid-template-columns: 1fr 1fr; }
   .livebus { grid-template-columns: 1fr; justify-items: center; }
   .notas, .config { grid-template-columns: 1fr; margin: 0; height: auto; }
-  .linha-tempo > li { grid-template-columns: 1fr; gap: 0.2rem; }
   .competencias div { grid-template-columns: 1fr; gap: 0; }
   .fundos { grid-template-columns: repeat(2, 1fr); }
   .partidas__rotulos, .partidas__linha { gap: 0.4rem; }
@@ -792,3 +791,11 @@ a.contato__linha:hover { border-color: var(--acento); }
 .lista-stack__grupo li + li::before { content: ''; position: absolute; top: 0; left: 2.95rem; right: 0; height: 1px; background: rgba(0, 0, 0, 0.07); }
 .lista-stack__logo { flex: none; width: 24px; height: 24px; object-fit: contain; }
 .lista-stack__nome { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 500; }
+
+/* Experiência: em janela estreita a data vai para cima e a linha do tempo fica à esquerda */
+@container (max-width: 500px) {
+  .linha-tempo > li { grid-template-columns: 1fr; gap: 0.2rem; padding-left: 1.4rem; }
+  .linha-tempo > li::before { left: 5px; }
+  .linha-tempo > li::after { left: 0; }
+  .linha-tempo__corpo { padding-left: 0; }
+}
