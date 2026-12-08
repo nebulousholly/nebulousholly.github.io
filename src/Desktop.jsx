@@ -77,6 +77,30 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
 
   useEffect(() => { onJanelas(visiveis.length > 0) }, [visiveis.length, onJanelas])
 
+  // Tela redimensionada ou zoom do navegador: as janelas encolhem e voltam para dentro da tela.
+  useEffect(() => {
+    let quadro = 0
+    const ajustar = () => {
+      cancelAnimationFrame(quadro)
+      quadro = requestAnimationFrame(() => setJanelas((js) => {
+        const n = {}
+        for (const [id, e] of Object.entries(js)) {
+          const app = appPorId[id]
+          const w = Math.min(app.w, window.innerWidth - 24)
+          const h = Math.min(app.h, window.innerHeight - 130)
+          n[id] = {
+            ...e,
+            x: Math.max(12, Math.min(e.x, window.innerWidth - w - 12)),
+            y: Math.max(36, Math.min(e.y, window.innerHeight - h - 90)),
+          }
+        }
+        return n
+      }))
+    }
+    window.addEventListener('resize', ajustar)
+    return () => { window.removeEventListener('resize', ajustar); cancelAnimationFrame(quadro) }
+  }, [])
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') { if (menu) setMenu(null); else if (topo) fechar(topo) }

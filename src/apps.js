@@ -25,14 +25,14 @@ export const APPS = [
   { id: 'certificados', nome: 'Certificados', titulo: 'Certificados', Comp: Certificados, w: 520, h: 420, noDock: true },
   { id: 'stack', nome: 'Stack', titulo: 'Stack', Comp: Stack, w: 560, h: 560, noDock: true },
   { id: 'estudos', nome: 'Estudando agora', titulo: 'Estudando agora', Comp: Estudos, w: 640, h: 420, noDock: true },
-  { id: 'posts', nome: 'Posts', titulo: 'Posts', Comp: Posts, w: 520, h: 420, noDock: true },
+  // guardado por enquanto:   { id: 'posts', nome: 'Posts', titulo: 'Posts', Comp: Posts, w: 520, h: 420, noDock: true },
   { id: 'terminal', nome: 'Terminal SQL', titulo: 'Terminal SQL', Comp: Terminal, w: 720, h: 480 },
   { id: 'livebus', nome: 'LiveBus', titulo: 'LiveBus', Comp: LiveBus, w: 1040, h: 640 },
-  { id: 'brt', nome: 'BRT agora', titulo: 'BRT Rio, agora', Comp: Brt, w: 900, h: 640 },
+  // guardado por enquanto:   { id: 'brt', nome: 'BRT agora', titulo: 'BRT Rio, agora', Comp: Brt, w: 900, h: 640 },
   { id: 'fotos', nome: 'Fotos', titulo: 'Fotos', Comp: Fotos, w: 680, h: 520 },
-  { id: 'fundo', nome: 'Plano de fundo', titulo: 'Plano de fundo', Comp: Fundo, w: 600, h: 520, noDock: true },
+  // guardado por enquanto:   { id: 'fundo', nome: 'Plano de fundo', titulo: 'Plano de fundo', Comp: Fundo, w: 600, h: 520, noDock: true },
   { id: 'contato', nome: 'Contato', titulo: 'Contato', Comp: Contato, w: 460, h: 380 },
-  { id: 'config', nome: 'Configurações', titulo: 'Configurações', Comp: Config, w: 640, h: 440 },
+  // guardado por enquanto:   { id: 'config', nome: 'Configurações', titulo: 'Configurações', Comp: Config, w: 640, h: 440 },
   { id: 'lixeira', nome: 'Lixeira', titulo: 'Lixeira', Comp: Lixeira, w: 600, h: 440, noDock: true },
 ]
 

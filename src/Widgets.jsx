@@ -83,7 +83,7 @@ export function EstacaoWidget({ onAbrir }) {
             return (
               <li key={s.direcao}>
                 <span className="estw__destino">Sentido {destino}</span>
-                <span className="estw__depois">{p[1] ? `próximo em ${texto(p[1].minutos)}` : 'sem outro ônibus'}</span>
+                <span className="estw__depois">{aoVivo === null ? '' : p[1] ? `próximo em ${texto(p[1].minutos)}` : 'sem outro ônibus'}</span>
                 <span className={`estw__tempo${p[0] && p[0].minutos <= 0 ? ' is-chegando' : ''}`}>
                   {aoVivo === null ? '…' : p[0] ? (p[0].minutos <= 0 ? 'Chegando' : <>{p[0].minutos}<small> min</small></>) : '--'}
                 </span>

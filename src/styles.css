@@ -644,3 +644,77 @@ a.contato__linha:hover { border-color: var(--acento); }
 .widget--musica iframe { display: block; border-radius: 12px; margin-top: 0.4rem; }
 
 .widget__rodape--direita { justify-content: flex-end; }
+
+/* =========================================================
+   Adaptação a qualquer tela e ao zoom do navegador (Ctrl + e Ctrl -).
+   Com zoom, a tela "encolhe" em pixels CSS; por isso as regras olham a
+   largura e a altura disponíveis, e cada janela se adapta ao próprio tamanho.
+   ========================================================= */
+
+/* Área de trabalho: cada coluna rola sozinha se faltar altura */
+.desktop__corpo { grid-template-rows: minmax(0, 1fr); }
+.desktop__esq, .widgets { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.desktop__esq::-webkit-scrollbar, .widgets::-webkit-scrollbar { display: none; }
+.widgets { grid-column: -2; padding-bottom: 0.5rem; }
+.icones { grid-template-columns: repeat(auto-fill, 100px); }
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .desktop__corpo { padding: 1.4rem 1.4rem 5.5rem 2rem; grid-template-columns: minmax(0, 1fr) 236px; gap: 1.4rem; }
+  .icones { grid-template-columns: repeat(auto-fill, 90px); }
+  .icone { width: 90px; }
+}
+
+/* Telas baixas (notebook pequeno ou zoom alto) */
+@media (max-height: 640px) and (min-width: 761px) {
+  .desktop__corpo { padding-top: 1.1rem; padding-bottom: 4.8rem; }
+  .icones { margin-top: 1.3rem; row-gap: 0.3rem; }
+  .icone .app-icon { width: 46px; height: 46px; }
+  .bio .avatar { width: 52px !important; height: 52px !important; }
+  .widget { padding: 0.7rem 0.85rem; }
+}
+@media (max-height: 520px) and (min-width: 761px) {
+  .bio__texto { display: none; }
+  .desktop .rodape { display: none; }
+}
+
+/* Telas muito largas: nada fica esticado demais */
+@media (min-width: 1800px) {
+  .desktop__corpo { padding-left: 14vw; padding-right: 4vw; grid-template-columns: minmax(0, 640px) 1fr 300px; }
+}
+
+/* As janelas se adaptam ao próprio tamanho, não ao da tela */
+.janela__conteudo, .mobile__conteudo { container-type: inline-size; }
+
+@container (max-width: 640px) {
+  .projetos__corpo { grid-template-columns: 1fr; }
+  .estacao__grade { grid-template-columns: 1fr; }
+  .estacao__lado { margin-top: 0; grid-template-columns: 1fr 1fr; }
+  .livebus { grid-template-columns: 1fr; justify-items: center; }
+  .notas, .config { grid-template-columns: 1fr; margin: 0; height: auto; }
+  .linha-tempo > li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .competencias div { grid-template-columns: 1fr; gap: 0; }
+  .fundos { grid-template-columns: repeat(2, 1fr); }
+  .partidas__rotulos, .partidas__linha { gap: 0.4rem; }
+  .folha { padding: 1.6em 1.4em; }
+}
+@container (max-width: 720px) {
+  .lb { grid-template-columns: 1fr; grid-template-rows: auto minmax(260px, 1fr); height: 100%; }
+  .lb__painel { border-right: 0; border-bottom: 1px solid var(--linha); max-height: 46%; }
+}
+@container (max-width: 420px) {
+  .fundos { grid-template-columns: 1fr; }
+  .estacao__lado { grid-template-columns: 1fr; }
+  .lb__nums dd { font-size: 1rem; }
+}
+
+/* Celular deitado ou tela pequena com pouca altura */
+@media (max-width: 760px) and (max-height: 480px) {
+  .mobile__grade { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* Os ícones podem usar o espaço livre do meio quando falta altura */
+.desktop__esq { grid-column: 1 / -2; }
+.desktop__esq .bio, .desktop__esq .icones { max-width: 580px; }
+@media (max-height: 640px) and (min-width: 761px) {
+  .desktop__esq .icones { max-width: none; }
+}
