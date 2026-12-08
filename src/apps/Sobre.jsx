@@ -5,7 +5,7 @@ export default function Sobre({ abrir }) {
   const numeros = [
     [projetos.length, 'Projetos'],
     [new Set(experiencias.map((e) => e.empresa)).size, 'Empresas'],
-    ['7º', 'Período da faculdade'],
+    ['2026', 'Formado em Eng. de Software'],
   ]
   return (
     <div className="sobre">

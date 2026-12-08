@@ -781,3 +781,54 @@ a.contato__linha:hover { border-color: var(--acento); }
 @media (max-height: 520px) and (min-width: 761px) {
   .widgets > .widget:first-child { display: none; }
 }
+
+/* ---------- Stack de dados ---------- */
+.janela__conteudo:has(.pilha), .mobile__conteudo:has(.pilha) { padding: 0; }
+.pilha { min-height: 100%; display: flex; flex-direction: column; }
+.pilha__cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.8rem 1.2rem; padding: 1.3rem 1.5rem 0; }
+.pilha__resumo { margin: 1rem 1.5rem 0; padding: 0.85rem 1rem; border-radius: 12px; background: #fff; border: 1px solid var(--linha); }
+.pilha__resumo > p { margin: 0 0 0.6rem !important; font-size: 0.86rem; max-width: none; }
+.pilha__resumo strong { font-size: 1.35rem; letter-spacing: -0.02em; }
+.pilha__trilho { display: flex; gap: 3px; height: 8px; }
+.pilha__trilho span { flex-basis: 0; border-radius: 3px; background: var(--papel-2); overflow: hidden; }
+.pilha__trilho i { display: block; height: 100%; background: var(--acento); }
+.pilha__legenda { display: flex; align-items: center; gap: 0.4rem 0.9rem; margin: 0.55rem 0 0 !important; font-size: 0.72rem; color: var(--tinta-2); }
+.pilha__legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: -0.5rem; border: 1.5px dashed #B9B7B1; }
+.pilha__legenda i.is-uso { border: 0; background: var(--acento); }
+.pilha__etapas { list-style: none; margin: 0; padding: 0.4rem 1.5rem 1rem; flex: 1; }
+.etapa { position: relative; padding: 0.9rem 0 0.4rem 2.4rem; }
+.etapa::before { content: ''; position: absolute; left: 0.8rem; top: 2.2rem; bottom: -0.9rem; width: 2px; background: var(--linha); }
+.etapa:last-child::before { display: none; }
+.etapa__cab { display: flex; align-items: flex-start; gap: 0.8rem; margin-left: -2.4rem; }
+.etapa__cab > div { flex: 1; min-width: 0; }
+.etapa__cab h3 { margin: 0.1rem 0 0 !important; font-size: 0.95rem; }
+.etapa__num {
+  flex: none; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%;
+  background: #1D1D1F; color: #fff; font-size: 0.75rem; font-weight: 700;
+}
+.etapa__conta { flex: none; font-size: 0.72rem; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; padding-top: 0.25rem; }
+.etapa__ferramentas { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ferr {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.7rem; border-radius: 8px;
+  font-size: 0.8rem; font-weight: 500; color: var(--tinta-2); background: transparent; border: 1.5px dashed #C9C7C1;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.ferr:hover { border-color: var(--tinta-2); color: var(--tinta); }
+.ferr.is-uso { color: var(--tinta); font-weight: 600; background: #fff; border: 1.5px solid color-mix(in srgb, var(--acento) 55%, transparent); }
+.ferr.is-uso:hover { background: color-mix(in srgb, var(--acento) 10%, #fff); }
+.ferr small {
+  min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem; display: inline-grid; place-items: center; border-radius: 999px;
+  background: var(--acento); color: #fff; font-size: 0.66rem; font-weight: 700;
+}
+.ferr.is-sel { outline: 2px solid var(--tinta); outline-offset: 1px; }
+.pilha__detalhe {
+  position: sticky; bottom: 0; padding: 0.8rem 1.5rem 0.9rem; border-top: 1px solid var(--linha);
+  background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(10px); min-height: 4.4rem;
+}
+.pilha__detalhe p { margin: 0.15rem 0 0 !important; font-size: 0.82rem; }
+.pilha__detalhe .pilha__onde { font-weight: 600; color: var(--tinta); }
+.pilha__detalhe:not(.is-aberto) { display: flex; align-items: center; }
+@container (max-width: 520px) {
+  .pilha__cab, .pilha__etapas, .pilha__detalhe { padding-left: 1rem; padding-right: 1rem; }
+  .pilha__resumo { margin-left: 1rem; margin-right: 1rem; }
+}

@@ -5,7 +5,7 @@ export const perfil = {
   titulo: 'Analista de Dados',
   cidade: 'Rio de Janeiro',
   frase: 'Transformo dados operacionais em dashboards, indicadores e automações que ajudam a decidir.',
-  bio: 'Analista de dados no Rio. Trabalho com SQL, Python e Power BI na DM9 e cuido dos dados de e-commerce da BM Atacadista na Shopee, no TikTok Shop e no Mercado Livre. Estudo Engenharia de Software na UNINTER.',
+  bio: 'Analista de dados no Rio. Trabalho com SQL, Python e Power BI na DM9 e cuido dos dados de e-commerce da BM Atacadista na Shopee, no TikTok Shop e no Mercado Livre. Formado em Engenharia de Software pela UNINTER.',
   foto: './foto.jpg', // coloque sua foto em public/foto.jpg (sem ela, aparecem as iniciais)
   linkedin: 'https://www.linkedin.com/in/alexsanderdias',
   github: 'https://github.com/nebulousholly',
@@ -17,7 +17,7 @@ export const sobre = [
   'Comecei organizando planilhas como jovem aprendiz. Hoje trabalho com dados todos os dias: pego informação operacional bagunçada e transformo em dashboards e indicadores que a gestão usa para decidir.',
   'Na DM9 Soluções Empresariais, escrevo e mantenho consultas SQL e integrações em PostgreSQL, construo relatórios em Power BI e Excel e automatizo rotinas com Python e n8n.',
   'Em paralelo, cuido dos dados e da operação de e-commerce da BM Atacadista na Shopee, no TikTok Shop e no Mercado Livre: KPIs de vendas, ACOS e TACOS, análise de produtos e um sistema de gestão que desenvolvi para controlar vendas, estoque e margens.',
-  'Antes disso passei por infraestrutura de redes, o que me deu uma visão de ponta a ponta: do servidor ao gráfico. Estou no 7º período de Engenharia de Software na UNINTER, com conclusão em dezembro de 2026.',
+  'Antes disso passei por infraestrutura de redes, o que me deu uma visão de ponta a ponta: do servidor ao gráfico. Sou formado em Engenharia de Software pela UNINTER (2026), com o diploma em emissão.',
 ]
 
 export const competencias = [
@@ -73,7 +73,7 @@ export const experiencias = [
 ]
 
 export const formacao = [
-  { curso: 'Bacharelado em Engenharia de Software', instituicao: 'UNINTER', inicio: '2022', conclusao: '2026-12' },
+  { curso: 'Bacharelado em Engenharia de Software', instituicao: 'UNINTER', inicio: '2022', conclusao: '2026-12', nota: 'Concluído, diploma em emissão' },
   { curso: 'Técnico em Assistente Administrativo', instituicao: 'Senac RJ', inicio: '2024', conclusao: '2025' },
 ]
 
@@ -128,27 +128,106 @@ export const certificados = [
   { nome: 'Técnico em Assistente Administrativo', emissor: 'Senac RJ', ano: 2025, link: null },
 ]
 
-// Onde usei cada ferramenta (tirado das experiências e dos projetos).
-export const stack = [
-  { nome: 'SQL', area: 'Dados', onde: ['DM9', 'Dashboard de vendas'] },
-  { nome: 'PostgreSQL', area: 'Dados', onde: ['DM9', 'Dashboard de vendas'] },
-  { nome: 'Power BI', area: 'Dados', onde: ['DM9'] },
-  { nome: 'Excel', area: 'Dados', onde: ['DM9', 'Rio Terminais'] },
-  { nome: 'Python', area: 'Código', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas'] },
-  { nome: 'n8n', area: 'Automação', onde: ['DM9'] },
-  { nome: 'FastAPI', area: 'Código', onde: ['LiveBus', 'Comparador de Textos'] },
-  { nome: 'JavaScript', area: 'Código', onde: ['Dashboard de vendas', 'Este portfólio'] },
-  { nome: 'React', area: 'Código', onde: ['Comparador de Textos', 'Este portfólio'] },
-  { nome: 'Next.js', area: 'Código', onde: ['LiveBus'] },
-  { nome: 'Docker', area: 'Infra', onde: ['LiveBus'] },
-  { nome: 'Zabbix', area: 'Infra', onde: ['Olá Fibra'] },
-  { nome: 'Marketplaces', area: 'E-commerce', onde: ['BM Atacadista'] },
-  { nome: 'ACOS e TACOS', area: 'E-commerce', onde: ['BM Atacadista'] },
+// Stack de dados: o caminho do dado, da coleta à decisão.
+// 'onde' lista onde já usei (experiências e projetos). Vazio = ainda no radar.
+export const etapas = [
+  {
+    id: 'coleta', nome: 'Coleta e integração', resumo: 'Trazer o dado de onde ele nasce',
+    ferramentas: [
+      { nome: 'APIs REST', desc: 'Buscar dados de sistemas e serviços externos.', onde: ['DM9', 'LiveBus', 'Dashboard de vendas'] },
+      { nome: 'n8n', desc: 'Automatizar fluxos que movem dados entre sistemas.', onde: ['DM9'] },
+      { nome: 'Dados abertos (GTFS)', desc: 'Dados públicos, como horários e trajetos de transporte.', onde: ['LiveBus', 'Este portfólio'] },
+      { nome: 'Web scraping', desc: 'Extrair dados de páginas web (BeautifulSoup, Playwright).', onde: [] },
+      { nome: 'Airbyte', desc: 'Conectores prontos para levar dados até o banco.', onde: [] },
+    ],
+  },
+  {
+    id: 'armazenamento', nome: 'Bancos e SQL', resumo: 'Guardar e consultar',
+    ferramentas: [
+      { nome: 'SQL', desc: 'A língua para consultar e cruzar dados.', onde: ['DM9', 'Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'PostgreSQL', desc: 'Banco relacional de código aberto.', onde: ['DM9', 'Dashboard de vendas'] },
+      { nome: 'SQLite', desc: 'Banco leve; roda até no navegador, como no Terminal SQL daqui.', onde: ['Este portfólio'] },
+      { nome: 'MySQL', desc: 'Banco relacional muito usado em sistemas web.', onde: [] },
+      { nome: 'SQL Server', desc: 'Banco da Microsoft, comum em empresas.', onde: [] },
+      { nome: 'Oracle (PL/SQL)', desc: 'Banco corporativo e sua linguagem de procedures.', onde: [] },
+      { nome: 'BigQuery', desc: 'Data warehouse do Google Cloud.', onde: [] },
+      { nome: 'Snowflake', desc: 'Data warehouse na nuvem.', onde: [] },
+      { nome: 'MongoDB', desc: 'Banco de documentos (NoSQL).', onde: [] },
+    ],
+  },
+  {
+    id: 'transformacao', nome: 'Transformação (ETL)', resumo: 'Limpar, juntar e preparar',
+    ferramentas: [
+      { nome: 'Python', desc: 'Linguagem para tratar dados e automatizar rotinas.', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'Limpeza de dados', desc: 'Corrigir, padronizar e validar antes de analisar.', onde: ['DM9', 'LiveBus'] },
+      { nome: 'Pandas', desc: 'Biblioteca Python para tabelas e análise.', onde: [] },
+      { nome: 'Power Query', desc: 'Tratamento de dados dentro do Excel e do Power BI.', onde: [] },
+      { nome: 'dbt', desc: 'Transformações em SQL com versionamento e testes.', onde: [] },
+      { nome: 'Apache Airflow', desc: 'Agendar e orquestrar pipelines.', onde: [] },
+      { nome: 'Apache Spark', desc: 'Processar grandes volumes de dados (PySpark).', onde: [] },
+      { nome: 'Databricks', desc: 'Plataforma de dados e Spark na nuvem.', onde: [] },
+    ],
+  },
+  {
+    id: 'analise', nome: 'Análise e estatística', resumo: 'Encontrar o que os números dizem',
+    ferramentas: [
+      { nome: 'Excel', desc: 'Planilhas, tabelas dinâmicas e fórmulas.', onde: ['DM9', 'Rio Terminais'] },
+      { nome: 'KPIs', desc: 'Definir e acompanhar os indicadores que importam.', onde: ['DM9', 'BM Atacadista', 'Rio Terminais'] },
+      { nome: 'NLP e TF-IDF', desc: 'Medir e comparar textos com processamento de linguagem.', onde: ['Comparador de Textos', 'Redija'] },
+      { nome: 'Google Sheets', desc: 'Planilhas colaborativas na nuvem.', onde: [] },
+      { nome: 'Estatística', desc: 'Média, dispersão, correlação e testes de hipótese.', onde: [] },
+      { nome: 'NumPy', desc: 'Cálculo numérico em Python.', onde: [] },
+      { nome: 'Jupyter', desc: 'Cadernos para explorar dados passo a passo.', onde: [] },
+      { nome: 'scikit-learn', desc: 'Modelos de machine learning em Python.', onde: [] },
+      { nome: 'Testes A/B', desc: 'Comparar duas versões e medir qual funciona melhor.', onde: [] },
+    ],
+  },
+  {
+    id: 'visualizacao', nome: 'Visualização e BI', resumo: 'Mostrar para quem decide',
+    ferramentas: [
+      { nome: 'Power BI', desc: 'Dashboards e relatórios da Microsoft.', onde: ['DM9'] },
+      { nome: 'Dashboards web', desc: 'Painéis próprios em JavaScript, sob medida.', onde: ['Dashboard de vendas', 'LiveBus', 'Este portfólio'] },
+      { nome: 'Leaflet', desc: 'Mapas interativos, como o do LiveBus.', onde: ['LiveBus', 'Este portfólio'] },
+      { nome: 'DAX', desc: 'Linguagem de medidas e cálculos do Power BI.', onde: [] },
+      { nome: 'Tableau', desc: 'Ferramenta de BI e visualização.', onde: [] },
+      { nome: 'Looker Studio', desc: 'Relatórios gratuitos do Google.', onde: [] },
+      { nome: 'Metabase', desc: 'BI de código aberto direto sobre o banco.', onde: [] },
+      { nome: 'Matplotlib e Seaborn', desc: 'Gráficos em Python.', onde: [] },
+      { nome: 'Plotly', desc: 'Gráficos interativos em Python e JavaScript.', onde: [] },
+    ],
+  },
+  {
+    id: 'engenharia', nome: 'Engenharia e nuvem', resumo: 'Fazer tudo rodar sozinho',
+    ferramentas: [
+      { nome: 'Git e GitHub', desc: 'Versionar código e colaborar.', onde: ['LiveBus', 'Comparador de Textos', 'Redija', 'Este portfólio'] },
+      { nome: 'GitHub Actions', desc: 'Automatizar tarefas, como a coleta de hora em hora do BRT.', onde: ['Este portfólio'] },
+      { nome: 'Docker', desc: 'Empacotar aplicações para rodar em qualquer lugar.', onde: ['LiveBus'] },
+      { nome: 'FastAPI', desc: 'Criar APIs em Python.', onde: ['LiveBus', 'Comparador de Textos'] },
+      { nome: 'JavaScript e React', desc: 'Interfaces web, como este portfólio.', onde: ['Comparador de Textos', 'Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'Monitoramento (Zabbix)', desc: 'Acompanhar servidores e redes em tempo real.', onde: ['Olá Fibra'] },
+      { nome: 'Linux', desc: 'Sistema dos servidores e da maior parte da nuvem.', onde: [] },
+      { nome: 'AWS', desc: 'Nuvem da Amazon (S3, Redshift, Glue).', onde: [] },
+      { nome: 'Azure', desc: 'Nuvem da Microsoft (Data Factory, Synapse).', onde: [] },
+      { nome: 'Google Cloud', desc: 'Nuvem do Google.', onde: [] },
+    ],
+  },
+  {
+    id: 'negocio', nome: 'Negócio', resumo: 'Entender o que o dado significa',
+    ferramentas: [
+      { nome: 'Marketplaces', desc: 'Operação na Shopee, no TikTok Shop e no Mercado Livre.', onde: ['BM Atacadista'] },
+      { nome: 'ACOS e TACOS', desc: 'Retorno do investimento em anúncios.', onde: ['BM Atacadista'] },
+      { nome: 'Estoque e margem', desc: 'Controle de estoque, custo, margem e lucro.', onde: ['BM Atacadista', 'Rio Terminais'] },
+      { nome: 'Rotinas administrativas', desc: 'Processos, documentos e controles do dia a dia.', onde: ['Rio Terminais'] },
+    ],
+  },
 ]
+
+// Lista simples (usada pelo Terminal SQL): só o que já uso.
+export const stack = etapas.flatMap((e) => e.ferramentas.filter((f) => f.onde.length).map((f) => ({ nome: f.nome, area: e.nome, onde: f.onde })))
 
 // App Estudando agora.
 export const estudos = [
-  { titulo: 'Engenharia de Software', texto: 'Bacharelado na UNINTER, 7º período, com conclusão prevista para dezembro de 2026.' },
+  { titulo: 'Engenharia de Software', texto: 'Bacharelado concluído na UNINTER em 2026. O diploma está em emissão.' },
   { titulo: 'TCC: Comparador de Textos', texto: 'Aplicação que compara documentos com 7 métricas de similaridade e um índice que explica o peso de cada uma.' },
 ]
 
