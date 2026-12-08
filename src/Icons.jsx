@@ -160,11 +160,25 @@ export const icones = {
   ),
   lixeira: (
     <Svg id="lixeira">
-      <path d="M14 16h36l-3.5 40a4 4 0 0 1-4 3.6H21.5a4 4 0 0 1-4-3.6z" fill="#E9EEF2" stroke="#B8C2CB" />
-      <path d="M22 22l1.5 31M32 22v31M42 22l-1.5 31" stroke="#B8C2CB" strokeWidth="2" strokeLinecap="round" />
-      <rect x="11" y="10" width="42" height="7" rx="3" fill="#DCE3E9" stroke="#B8C2CB" />
-      <rect x="24" y="5" width="13" height="8" rx="2" fill="#1F9D55" transform="rotate(-12 30 9)" />
-      <rect x="31" y="4" width="11" height="9" rx="2" fill="#F0A93B" transform="rotate(10 36 8)" />
+      <defs>
+        <linearGradient id="lx-corpo" x1="0" x2="1">
+          <stop offset="0" stopColor="#C9CFD4" />
+          <stop offset="0.45" stopColor="#F4F6F7" />
+          <stop offset="1" stopColor="#B9C0C6" />
+        </linearGradient>
+        <linearGradient id="lx-boca" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#8E979E" />
+          <stop offset="1" stopColor="#C4CAD0" />
+        </linearGradient>
+      </defs>
+      <path d="M22 13.5l4-5.5 7 3.5-3 5z" fill="#fff" stroke="#C3C8CC" strokeWidth="0.8" />
+      <path d="M30 14l6.5-6 5.5 5-4 4.5z" fill="#F7F3E4" stroke="#CFC7A8" strokeWidth="0.8" />
+      <path d="M12.5 15.5h39l-4 41.2a3.6 3.6 0 0 1-3.6 3.3H20.1a3.6 3.6 0 0 1-3.6-3.3z" fill="url(#lx-corpo)" stroke="#9EA6AD" strokeWidth="1" />
+      <ellipse cx="32" cy="15.5" rx="19.5" ry="3.6" fill="url(#lx-boca)" stroke="#9EA6AD" strokeWidth="1" />
+      <g stroke="#8F989F" strokeOpacity="0.55" strokeWidth="1.3" strokeLinecap="round">
+        <path d="M19 23l2.6 31.5" /><path d="M25.5 23.5l1.3 31.5" /><path d="M32 24v31.5" /><path d="M38.5 23.5l-1.3 31.5" /><path d="M45 23l-2.6 31.5" />
+      </g>
+      <path d="M15 24c11 2.6 23 2.6 34 0" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="1" />
     </Svg>
   ),
 }

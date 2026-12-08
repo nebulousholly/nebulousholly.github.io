@@ -456,16 +456,8 @@ a.contato__linha:hover { border-color: var(--acento); }
 .posts a span { font-size: 0.82rem; color: var(--tinta-2); }
 .posts__ir { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--tinta) !important; font-weight: 600; }
 
-.lixeira__barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.lixeira__barra .cab__sub { margin: 0 !important; }
-.lixeira__itens { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.6rem; }
-.lixeira__itens button { width: 100%; display: grid; justify-items: center; gap: 0.35rem; border: 0; background: none; padding: 0.6rem 0.3rem; border-radius: 8px; }
-.lixeira__itens button.is-sel { background: rgba(0,0,0,.06); }
-.lixeira__nome { font-size: 0.72rem; text-align: center; word-break: break-all; line-height: 1.3; }
-.lixeira__itens button.is-sel .lixeira__nome { background: var(--acento); color: #fff; border-radius: 4px; padding: 0 0.3rem; }
 .arquivo { position: relative; width: 40px; height: 50px; background: #fff; border: 1px solid #D0D0CB; border-radius: 3px 12px 3px 3px; display: grid; align-items: end; justify-items: center; padding-bottom: 6px; }
 .arquivo span { font-size: 0.6rem; font-weight: 800; color: #fff; background: var(--c); padding: 0 0.25rem; border-radius: 2px; }
-.lixeira__nota { margin-top: 1rem !important; padding: 0.8rem 1rem; background: #fff; border: 1px solid var(--linha); border-radius: 10px; font-size: 0.85rem; }
 
 .config { display: grid; grid-template-columns: 190px 1fr; height: calc(100% + 3rem); margin: -1.4rem -1.6rem -1.6rem; }
 .config__lado { display: grid; align-content: start; gap: 0.2rem; padding: 0.8rem 0.6rem; background: #EAE9E5; border-right: 1px solid var(--linha); }
@@ -798,4 +790,24 @@ a.contato__linha:hover { border-color: var(--acento); }
   .linha-tempo > li::before { left: 5px; }
   .linha-tempo > li::after { left: 0; }
   .linha-tempo__corpo { padding-left: 0; }
+}
+
+/* ---------- Lixeira (Finder, lista) ---------- */
+.lx { margin: -1.2rem -1.4rem; display: flex; flex-direction: column; min-height: calc(100% + 2.4rem); background: #fff; }
+.lx__barra { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.9rem; background: #F6F6F4; border-bottom: 1px solid #E3E3DF; font-size: 0.78rem; color: var(--tinta-2); }
+.lx__barra .botao-claro { padding: 0.2rem 0.75rem; font-size: 0.76rem; }
+.lx__barra .botao-claro:disabled { opacity: 0.45; cursor: default; }
+.lx__tabela { width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed; }
+.lx__tabela th { text-align: left; font-weight: 500; font-size: 0.72rem; color: var(--tinta-2); padding: 0.35rem 0.9rem; border-bottom: 1px solid #E3E3DF; white-space: nowrap; }
+.lx__tabela th:first-child { width: 38%; } .lx__tabela th:nth-child(2) { width: 19%; } .lx__tabela th:nth-child(3) { width: 12%; }
+.lx__tabela td { padding: 0.28rem 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tinta-2); cursor: default; }
+.lx__tabela td:first-child { color: var(--tinta); }
+.lx__tabela tbody tr:nth-child(even) { background: #F7F7F5; }
+.lx__tabela tbody tr.is-sel, .lx__tabela tbody tr.is-sel td { background: var(--acento); color: #fff; }
+.lx__nome { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.lx__doc { flex: none; width: 16px; height: 19px; }
+.lx__vazia { flex: 1; display: grid; place-items: center; margin: 0 !important; color: var(--tinta-2); font-size: 0.9rem; min-height: 200px; }
+@container (max-width: 520px) {
+  .lx__tabela th:nth-child(3), .lx__tabela td:nth-child(3), .lx__tabela th:nth-child(4), .lx__tabela td:nth-child(4) { display: none; }
+  .lx__tabela th:first-child { width: 62%; }
 }

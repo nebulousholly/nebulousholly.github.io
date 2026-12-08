@@ -33,7 +33,7 @@ export const APPS = [
   // guardado por enquanto:   { id: 'fundo', nome: 'Plano de fundo', titulo: 'Plano de fundo', Comp: Fundo, w: 600, h: 520, noDock: true },
   { id: 'contato', nome: 'Contato', titulo: 'Contato', Comp: Contato, w: 460, h: 380 },
   // guardado por enquanto:   { id: 'config', nome: 'Configurações', titulo: 'Configurações', Comp: Config, w: 640, h: 440 },
-  { id: 'lixeira', nome: 'Lixeira', titulo: 'Lixeira', Comp: Lixeira, w: 600, h: 440, noDock: true },
+  { id: 'lixeira', nome: 'Lixeira', titulo: 'Lixeira', Comp: Lixeira, w: 720, h: 400, noDock: true },
 ]
 
 // Apps que só abrem pelo menu (sem ícone).
