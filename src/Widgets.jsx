@@ -108,15 +108,15 @@ export function MusicaWidget() {
     <div className="widget widget--musica">
       <p className="widget__rotulo">Tocando no meu fone</p>
       {alvo ? (
-        <iframe
-          title="Player do Spotify"
-          src={`https://open.spotify.com/embed/${alvo[1]}/${alvo[2]}?utm_source=generator&theme=0`}
-          width="100%"
-          height="352"
-          frameBorder="0"
-          loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        />
+        <div className="musica__moldura">
+          <iframe
+            title="Player do Spotify"
+            src={`https://open.spotify.com/embed/${alvo[1]}/${alvo[2]}?utm_source=generator&theme=0`}
+            frameBorder="0"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          />
+        </div>
       ) : (
         <p className="widget__sub">A playlist aparece aqui assim que o link for adicionado.</p>
       )}
