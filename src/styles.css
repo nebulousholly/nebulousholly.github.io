@@ -721,7 +721,7 @@ a.contato__linha:hover { border-color: var(--acento); }
 }
 .desktop__esq { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .widgets {
-  flex: 0 0 clamp(210px, 22vw, 290px); min-width: 0; overflow-x: hidden;
+  flex: 0 0 clamp(272px, 22vw, 300px); min-width: 0; overflow-x: hidden;
   display: flex; flex-direction: column; gap: 0.75rem;
 }
 .widget { flex: none; min-width: 0; }
@@ -754,8 +754,8 @@ a.contato__linha:hover { border-color: var(--acento); }
 /* Player de música: o Spotify é desenhado 25% maior e reduzido com zoom,
    assim o layout compacto dele cabe inteiro (com o botão de tocar) na coluna estreita */
 .widget--musica { flex: none; }
-.musica__moldura { position: relative; height: 152px; margin-top: 0.4rem; border-radius: 12px; overflow: hidden; }
-.musica__moldura iframe { position: absolute; top: 0; left: 0; width: 125%; height: 190px; border: 0; transform: scale(0.8); transform-origin: top left; margin: 0; border-radius: 0; }
+.musica__moldura { height: 152px; margin-top: 0.4rem; border-radius: 12px; overflow: hidden; }
+.musica__moldura iframe { display: block; width: 100%; height: 152px; border: 0; margin: 0; border-radius: 12px; }
 @media (min-width: 1000px) {
   .widgets { margin-bottom: -4.5rem; }
 }
@@ -811,3 +811,7 @@ a.contato__linha:hover { border-color: var(--acento); }
   .lx__tabela th:nth-child(3), .lx__tabela td:nth-child(3), .lx__tabela th:nth-child(4), .lx__tabela td:nth-child(4) { display: none; }
   .lx__tabela th:first-child { width: 62%; }
 }
+
+/* Música: o player ocupa a largura toda do widget para o botão de play nunca ser cortado */
+.widget--musica { padding: 0.85rem 0.4rem 0.4rem; }
+.widget--musica > :not(.musica__moldura) { padding-left: 0.6rem; }
