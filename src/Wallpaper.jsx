@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 
-// Papel de parede: curvas de nível (como num mapa topográfico do Rio) geradas por
-// ruído de Perlin e desenhadas com marching squares. Se o usuário prefere menos
-// movimento, o desenho fica parado.
+// Papel de parede fluido: ruído de Perlin com "domain warping" (o ruído deforma
+// o próprio ruído duas vezes), faixas claras onde o campo cruza certos níveis e
+// granulado por cima. Desenhado em baixa resolução e ampliado pelo navegador.
 
-function criarRuido(seed = 7) {
+function criarRuido(seed = 11) {
   const p = new Uint8Array(512)
   const base = [...Array(256).keys()]
   let s = seed
@@ -17,8 +17,9 @@ function criarRuido(seed = 7) {
   const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10)
   const grad = (h, x, y) => ((h & 1) ? -x : x) + ((h & 2) ? -y : y)
   return (x, y) => {
-    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255
-    x -= Math.floor(x); y -= Math.floor(y)
+    const fx = Math.floor(x), fy = Math.floor(y)
+    const X = fx & 255, Y = fy & 255
+    x -= fx; y -= fy
     const u = fade(x), v = fade(y)
     const a = p[X] + Y, b = p[X + 1] + Y
     const l1 = grad(p[a], x, y) + u * (grad(p[b], x - 1, y) - grad(p[a], x, y))
@@ -27,85 +28,59 @@ function criarRuido(seed = 7) {
   }
 }
 
-export default function Wallpaper({ dim = false }) {
+const ruido = criarRuido()
+const fbm = (x, y) => ruido(x, y) * 0.78 + ruido(x * 1.97 + 5.2, y * 1.97 + 1.3) * 0.22
+
+function pintar(canvas, tema) {
+  const ESCALA = 3
+  const w = Math.max(2, Math.ceil(window.innerWidth / ESCALA))
+  const h = Math.max(2, Math.ceil(window.innerHeight / ESCALA))
+  canvas.width = w; canvas.height = h
+  const ctx = canvas.getContext('2d')
+  const img = ctx.createImageData(w, h)
+  const { fundo, meio, luz } = tema
+  const k = 1 / 1250 // tamanho das ondas (maior = ondas menores)
+  let s = 12345
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+
+  for (let j = 0; j < h; j++) {
+    for (let i = 0; i < w; i++) {
+      const x = i * ESCALA * k, y = j * ESCALA * k
+      const qx = fbm(x, y), qy = fbm(x + 5.2, y + 1.3)
+      const f = fbm(x + 2.2 * qx + 1.7, y + 2.2 * qy + 9.2)
+      // mistura fundo -> meio conforme o campo; luz nas faixas finas
+      const m = Math.min(1, Math.max(0, 0.35 + f * 1.4 + (i / w) * 0.45 - (j / h) * 0.1))
+      // uma faixa larga e luminosa com borda macia, e um contorno fino ao lado
+      const d = f - 0.12
+      const faixa = Math.exp(-((d / 0.055) ** 2)) * 0.92 + Math.exp(-(((d + 0.1) / 0.012) ** 2)) * 0.35
+      const grao = (rnd() - 0.5) * 26 * (0.4 + faixa)
+      const o = (j * w + i) * 4
+      for (let c = 0; c < 3; c++) {
+        const base = fundo[c] + (meio[c] - fundo[c]) * m
+        img.data[o + c] = base + (luz[c] - base) * Math.min(1, faixa) + grao
+      }
+      img.data[o + 3] = 255
+    }
+  }
+  ctx.putImageData(img, 0, 0)
+}
+
+export default function Wallpaper({ tema, desfocado = false }) {
   const ref = useRef(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const ctx = canvas.getContext('2d')
-    const ruido = criarRuido()
-    const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let w = 0, h = 0, raf = 0, ultimo = 0
-    const passo = 12
-
-    const campo = (x, y, t) => {
-      const nx = x / 520, ny = y / 520
-      return ruido(nx + t * 0.04, ny) * 0.75 + ruido(nx * 2.3 - t * 0.03, ny * 2.3 + 9) * 0.3
-    }
-
-    const redimensionar = () => {
-      w = canvas.width = Math.ceil(window.innerWidth)
-      h = canvas.height = Math.ceil(window.innerHeight)
-    }
-
-    const desenhar = (t) => {
-      const fundo = ctx.createLinearGradient(0, 0, w * 0.4, h)
-      fundo.addColorStop(0, '#12304A')
-      fundo.addColorStop(1, '#0B1C29')
-      ctx.fillStyle = fundo
-      ctx.fillRect(0, 0, w, h)
-
-      const cols = Math.ceil(w / passo) + 1, rows = Math.ceil(h / passo) + 1
-      const g = new Float32Array(cols * rows)
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) g[j * cols + i] = campo(i * passo, j * passo, t)
-
-      for (let k = -9; k <= 9; k++) {
-        const nivel = k * 0.07
-        const destaque = k === 3
-        ctx.beginPath()
-        for (let j = 0; j < rows - 1; j++) {
-          for (let i = 0; i < cols - 1; i++) {
-            const a = g[j * cols + i], b = g[j * cols + i + 1]
-            const c = g[(j + 1) * cols + i + 1], d = g[(j + 1) * cols + i]
-            const idx = (a > nivel ? 8 : 0) | (b > nivel ? 4 : 0) | (c > nivel ? 2 : 0) | (d > nivel ? 1 : 0)
-            if (idx === 0 || idx === 15) continue
-            const x = i * passo, y = j * passo
-            const lerp = (v1, v2) => (nivel - v1) / (v2 - v1)
-            const top = [x + passo * lerp(a, b), y]
-            const right = [x + passo, y + passo * lerp(b, c)]
-            const bottom = [x + passo * lerp(d, c), y + passo]
-            const left = [x, y + passo * lerp(a, d)]
-            const seg = (p1, p2) => { ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]) }
-            switch (idx) {
-              case 1: case 14: seg(left, bottom); break
-              case 2: case 13: seg(bottom, right); break
-              case 3: case 12: seg(left, right); break
-              case 4: case 11: seg(top, right); break
-              case 6: case 9: seg(top, bottom); break
-              case 7: case 8: seg(left, top); break
-              case 5: seg(left, top); seg(bottom, right); break
-              case 10: seg(top, right); seg(left, bottom); break
-            }
-          }
-        }
-        ctx.strokeStyle = destaque ? 'rgba(242,165,65,0.55)' : `rgba(79,195,181,${0.10 + (k % 3 === 0 ? 0.12 : 0)})`
-        ctx.lineWidth = destaque ? 1.4 : 1
-        ctx.stroke()
-      }
-    }
-
-    const loop = (agora) => {
-      if (agora - ultimo > 66) { desenhar(agora / 1000); ultimo = agora }
-      raf = requestAnimationFrame(loop)
-    }
-
-    redimensionar()
-    desenhar(0)
-    const onResize = () => { redimensionar(); desenhar(ultimo / 1000) }
+    pintar(canvas, tema)
+    let t = 0
+    const onResize = () => { clearTimeout(t); t = setTimeout(() => pintar(canvas, tema), 200) }
     window.addEventListener('resize', onResize)
-    if (!parado) raf = requestAnimationFrame(loop)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize) }
-  }, [])
+    return () => { clearTimeout(t); window.removeEventListener('resize', onResize) }
+  }, [tema])
 
-  return <canvas ref={ref} className={`wallpaper${dim ? ' wallpaper--dim' : ''}`} aria-hidden="true" />
+  return (
+    <div className={`wallpaper${desfocado ? ' is-desfocado' : ''}`} aria-hidden="true">
+      <canvas ref={ref} />
+      <div className="wallpaper__grao" />
+    </div>
+  )
 }

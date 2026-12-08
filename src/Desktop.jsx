@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { APPS, appPorId } from './apps'
-import { icones, IconeGitHub, IconeLinkedIn } from './Icons'
+import { icones, IconeEmail, IconeGitHub, IconeLinkedIn, Logo } from './Icons'
 import Janela from './Janela'
 import { BrtWidget } from './apps/Brt'
-import { perfil, experiencias, projetos, competencias } from './data'
+import { ClimaWidget, NumerosWidget, TemaWidget } from './Widgets'
+import { perfil } from './data'
 import useRelogio from './useRelogio'
 import Avatar from './Avatar'
 
@@ -11,105 +12,163 @@ let zTopo = 10
 
 function posicaoInicial(app, n) {
   const w = Math.min(app.w, window.innerWidth - 24)
-  const h = Math.min(app.h, window.innerHeight - 110)
-  const x = Math.max(12, (window.innerWidth - w) / 2 + (n % 5) * 28 - 56)
-  const y = Math.max(40, (window.innerHeight - h) / 2 - 30 + (n % 5) * 24)
-  return { x, y }
+  const h = Math.min(app.h, window.innerHeight - 130)
+  return {
+    x: Math.max(12, (window.innerWidth - w) / 2 + (n % 4) * 26),
+    y: Math.max(44, (window.innerHeight - h) / 2 - 40 + (n % 4) * 22),
+  }
 }
 
-export default function Desktop({ inicial = 'sobre' }) {
+function Menu({ rotulo, itens, aberto, setAberto }) {
+  return (
+    <div className="menu">
+      <button
+        className={`menu__botao${aberto === rotulo ? ' is-aberto' : ''}`}
+        aria-haspopup="menu"
+        aria-expanded={aberto === rotulo}
+        onClick={(e) => { e.stopPropagation(); setAberto(aberto === rotulo ? null : rotulo) }}
+        onMouseEnter={() => aberto && setAberto(rotulo)}
+      >
+        {rotulo}
+      </button>
+      {aberto === rotulo && (
+        <ul className="menu__lista" role="menu">
+          {itens.map((it, i) => it === '-'
+            ? <li key={i} className="menu__sep" role="separator" />
+            : (
+              <li key={it.rotulo} role="none">
+                <button role="menuitem" onClick={() => { setAberto(null); it.acao() }}>
+                  {it.rotulo}{it.atalho && <kbd>{it.atalho}</kbd>}
+                </button>
+              </li>
+            ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
   const agora = useRelogio()
   const [janelas, setJanelas] = useState({}) // id -> {x,y,z,min,max}
   const [ativa, setAtiva] = useState(null)
+  const [selecionado, setSelecionado] = useState(null)
+  const [menu, setMenu] = useState(null)
+  const corpo = useRef(null)
 
   const abrir = useCallback((id) => {
     setJanelas((js) => {
-      const atual = js[id]
       const z = ++zTopo
-      if (atual) return { ...js, [id]: { ...atual, z, min: false } }
+      if (js[id]) return { ...js, [id]: { ...js[id], z, min: false } }
       return { ...js, [id]: { ...posicaoInicial(appPorId[id], Object.keys(js).length), z, min: false, max: false } }
     })
     setAtiva(id)
   }, [])
 
-  useEffect(() => { if (inicial) abrir(inicial) }, [inicial, abrir])
-
   const atualizar = (id, mud) => setJanelas((js) => ({ ...js, [id]: { ...js[id], ...mud } }))
-  const fechar = (id) => { setJanelas((js) => { const n = { ...js }; delete n[id]; return n }); setAtiva(null) }
+  const fechar = useCallback((id) => {
+    setJanelas((js) => { const n = { ...js }; delete n[id]; return n })
+    setAtiva(null)
+  }, [])
+
+  const visiveis = Object.entries(janelas).filter(([, e]) => !e.min)
+  const topo = visiveis.reduce((m, [id, e]) => (!m || e.z > janelas[m].z ? id : m), null)
+
+  useEffect(() => { onJanelas(visiveis.length > 0) }, [visiveis.length, onJanelas])
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape' && ativa) fechar(ativa) }
+    const onKey = (e) => {
+      if (e.key === 'Escape') { if (menu) setMenu(null); else if (topo) fechar(topo) }
+    }
+    const onClick = () => setMenu(null)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [ativa])
+    window.addEventListener('click', onClick)
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('click', onClick) }
+  }, [menu, topo, fechar])
 
+  const menus = {
+    Arquivo: [
+      { rotulo: 'Novo terminal SQL', acao: () => abrir('terminal') },
+      { rotulo: 'Fechar janela', atalho: 'Esc', acao: () => topo && fechar(topo) },
+      { rotulo: 'Fechar todas as janelas', acao: () => { setJanelas({}); setAtiva(null) } },
+      '-',
+      { rotulo: 'Bloquear tela', acao: onBloquear },
+    ],
+    Ir: APPS.map((a) => ({ rotulo: a.nome, acao: () => abrir(a.id) })),
+    Ajuda: [
+      { rotulo: 'Como navegar', acao: () => abrir('ajuda') },
+      { rotulo: 'Ver meu LinkedIn', acao: () => window.open(perfil.linkedin, '_blank', 'noopener') },
+      { rotulo: 'Ver meu GitHub', acao: () => window.open(perfil.github, '_blank', 'noopener') },
+    ],
+  }
 
   return (
     <div className="desktop">
       <header className="menubar">
-        <span className="menubar__marca">{perfil.nome}</span>
-        <nav className="menubar__menu" aria-label="Atalhos">
-          <button onClick={() => abrir('projetos')}>Projetos</button>
-          <button onClick={() => abrir('terminal')}>Terminal</button>
-          <button onClick={() => abrir('contato')}>Contato</button>
+        <span className="menubar__marca"><Logo /> {perfil.nome}</span>
+        <nav className="menubar__menus" aria-label="Menus">
+          {Object.entries(menus).map(([r, itens]) => <Menu key={r} rotulo={r} itens={itens} aberto={menu} setAberto={setMenu} />)}
         </nav>
         <span className="menubar__dir">
           <a href={perfil.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconeLinkedIn /></a>
           <a href={perfil.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconeGitHub /></a>
-          <time>{agora.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })} {agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>
+          <button onClick={() => abrir('contato')} aria-label="Contato por e-mail"><IconeEmail /></button>
+          <time>{agora.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })}&nbsp;&nbsp;{agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>
         </span>
       </header>
 
-      <div className="desktop__corpo">
-        <section className="cartao-apresentacao" aria-label="Apresentação">
-          <Avatar tamanho={64} />
-          <div>
-            <h1>{perfil.nome}</h1>
-            <p>{perfil.titulo} no {perfil.cidade}. {perfil.frase}</p>
-            <button className="link" onClick={() => abrir('sobre')}>Ler mais sobre mim</button>
-          </div>
-        </section>
+      <div className={`desktop__corpo${visiveis.length ? ' is-desfocado' : ''}`} ref={corpo} onClick={() => setSelecionado(null)}>
+        <div className="desktop__esq">
+          <section className="bio" aria-label="Apresentação">
+            <Avatar tamanho={92} />
+            <div>
+              <p className="bio__cargo">{perfil.titulo}</p>
+              <p className="bio__texto">{perfil.bio}</p>
+              <button className="bio__mais" onClick={(e) => { e.stopPropagation(); abrir('sobre') }}>Mais sobre mim <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
 
-        <ul className="icones" aria-label="Aplicativos">
-          {APPS.map((a) => (
-            <li key={a.id}>
-              <button className="icone" onClick={() => abrir(a.id)}>
-                {icones[a.id]}
-                <span>{a.nome}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+          <ul className="icones" aria-label="Aplicativos. Clique duas vezes para abrir.">
+            {APPS.map((a) => (
+              <li key={a.id}>
+                <button
+                  className={`icone${selecionado === a.id ? ' is-sel' : ''}`}
+                  onClick={(e) => { e.stopPropagation(); setSelecionado(a.id) }}
+                  onDoubleClick={() => abrir(a.id)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') abrir(a.id) }}
+                >
+                  {icones[a.id]}
+                  <span>{a.nome}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <aside className="widgets" aria-label="Widgets">
+          <TemaWidget tema={tema} setTema={setTema} />
+          <ClimaWidget />
           <BrtWidget onAbrir={() => abrir('brt')} />
-          <div className="widget">
-            <span className="widget__titulo">Em números</span>
-            <dl className="numeros">
-              <div><dt>projetos publicados</dt><dd>{projetos.length}</dd></div>
-              <div><dt>empresas</dt><dd>{new Set(experiencias.map((e) => e.empresa)).size}</dd></div>
-              <div><dt>competências</dt><dd>{competencias.reduce((n, c) => n + c.itens.length, 0)}</dd></div>
-            </dl>
-          </div>
-          <button className="widget widget--sql" onClick={() => abrir('terminal')}>
-            <span className="widget__titulo">Experimente</span>
-            <code>SELECT * FROM projetos;</code>
-            <span className="nota">Abre um terminal SQL com meus dados.</span>
-          </button>
+          <NumerosWidget />
         </aside>
+
+        <p className="rodape">© 2026 {perfil.nome}, {perfil.cidade}</p>
       </div>
 
-      {Object.entries(janelas).map(([id, est]) => !est.min && (
+      {visiveis.length > 0 && <div className="veu" onClick={() => topo && fechar(topo)} aria-hidden="true" />}
+
+      {visiveis.map(([id, est]) => (
         <Janela
           key={id}
           app={appPorId[id]}
           estado={est}
           ativa={ativa === id}
-          onFoco={() => { if (ativa !== id || est.z !== zTopo) { atualizar(id, { z: ++zTopo }); setAtiva(id) } }}
+          onFoco={() => { if (est.z !== zTopo) { atualizar(id, { z: ++zTopo }); setAtiva(id) } }}
           onFechar={() => fechar(id)}
           onMinimizar={() => { atualizar(id, { min: true }); setAtiva(null) }}
           onMaximizar={() => atualizar(id, { max: !est.max })}
           onMover={(x, y) => atualizar(id, { x, y })}
+          abrir={abrir}
         />
       ))}
 

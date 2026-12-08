@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 
 // Janela arrastável. A posição fica no estado do Desktop; aqui só tratamos o arraste.
-export default function Janela({ app, estado, ativa, onFoco, onFechar, onMinimizar, onMover, onMaximizar }) {
+export default function Janela({ app, estado, ativa, onFoco, onFechar, onMinimizar, onMover, onMaximizar, abrir }) {
   const arraste = useRef(null)
 
   const inicio = (e) => {
@@ -21,7 +21,7 @@ export default function Janela({ app, estado, ativa, onFoco, onFechar, onMinimiz
 
   const estilo = estado.max
     ? { zIndex: estado.z }
-    : { left: estado.x, top: estado.y, width: Math.min(app.w, window.innerWidth - 24), height: Math.min(app.h, window.innerHeight - 110), zIndex: estado.z }
+    : { left: estado.x, top: estado.y, width: Math.min(app.w, window.innerWidth - 24), height: Math.min(app.h, window.innerHeight - 130), zIndex: estado.z }
 
   return (
     <section
@@ -40,7 +40,7 @@ export default function Janela({ app, estado, ativa, onFoco, onFechar, onMinimiz
         <h2 className="janela__titulo">{app.titulo}</h2>
       </header>
       <div className="janela__conteudo">
-        <app.Comp />
+        <app.Comp abrir={abrir} />
       </div>
     </section>
   )

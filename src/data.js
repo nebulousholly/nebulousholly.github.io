@@ -5,6 +5,7 @@ export const perfil = {
   titulo: 'Analista de Dados',
   cidade: 'Rio de Janeiro',
   frase: 'Transformo dados operacionais em dashboards, indicadores e automações que ajudam a decidir.',
+  bio: 'Analista de dados no Rio. Trabalho com SQL, Python e Power BI na DM9 e cuido dos dados de e-commerce da BM Atacadista na Shopee, no TikTok Shop e no Mercado Livre. Estudo Engenharia de Software na UNINTER.',
   foto: './foto.jpg', // coloque sua foto em public/foto.jpg (sem ela, aparecem as iniciais)
   linkedin: 'https://www.linkedin.com/in/alexsanderdias',
   github: 'https://github.com/nebulousholly',

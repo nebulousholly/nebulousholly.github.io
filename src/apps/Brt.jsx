@@ -31,7 +31,7 @@ export function MiniMapa({ pontos, altura = 120 }) {
         const x = ((lo - LON[0]) / (LON[1] - LON[0])) * W
         const y = ((LAT[1] - la) / (LAT[1] - LAT[0])) * H
         if (x < 0 || x > W || y < 0 || y > H) return null
-        return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={mov ? 1.9 : 1.4} fill={mov ? '#F2A541' : 'rgba(230,239,240,.45)'} />
+        return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={mov ? 1.9 : 1.4} fill={mov ? 'var(--acento)' : 'rgba(120,120,120,.45)'} />
       })}
     </svg>
   )
@@ -40,18 +40,24 @@ export function MiniMapa({ pontos, altura = 120 }) {
 export function BrtWidget({ onAbrir }) {
   const { dados, erro } = useBrt()
   return (
-    <button className="widget widget--brt" onClick={onAbrir} aria-label="Abrir app BRT agora">
-      <span className="widget__titulo">BRT Rio, agora</span>
-      {erro && <span className="nota">Sem dados do BRT no momento.</span>}
-      {!dados && !erro && <span className="nota">Carregando…</span>}
-      {dados && (
-        <>
-          <span className="widget__numero">{dados.em_movimento}<small> de {dados.frota} ônibus rodando</small></span>
-          <MiniMapa pontos={dados.pontos} altura={96} />
-          <span className="nota">Média de {dados.velocidade_media_kmh.toLocaleString('pt-BR')} km/h · atualizado às {hora(dados.atualizado_em)}</span>
-        </>
-      )}
-    </button>
+    <div className="widget">
+      <p className="widget__rotulo">BRT Rio, agora</p>
+      <div className="brtw">
+        <span className="brtw__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="3" width="16" height="15" rx="3" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M4 11h16M8 21v-3M16 21v-3" stroke="currentColor" strokeWidth="2" /><circle cx="8" cy="14.5" r="1.2" fill="currentColor" /><circle cx="16" cy="14.5" r="1.2" fill="currentColor" /></svg>
+        </span>
+        <div>
+          {dados && <p className="brtw__titulo">{dados.em_movimento} ônibus rodando</p>}
+          {dados && <p className="widget__sub">de {dados.frota} com GPS ativo, média de {dados.velocidade_media_kmh.toLocaleString('pt-BR')} km/h</p>}
+          {!dados && <p className="widget__sub">{erro ? 'Sem dados do BRT agora.' : 'Carregando…'}</p>}
+        </div>
+      </div>
+      {dados && <MiniMapa pontos={dados.pontos} altura={70} />}
+      <div className="widget__rodape">
+        <span className="widget__sub">{dados ? `Atualizado às ${hora(dados.atualizado_em)}` : ''}</span>
+        <button className="widget__link" onClick={onAbrir}>Abrir o painel <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
   )
 }
 
@@ -74,7 +80,7 @@ export default function Brt() {
         {dados.top_linhas.map((l) => (
           <li key={l.linha}>
             <span>Linha {l.linha}</span>
-            <span className="barras__trilho"><span style={{ width: `${(l.veiculos / maxTop) * 100}%`, background: '#F2A541' }} /></span>
+            <span className="barras__trilho"><span style={{ width: `${(l.veiculos / maxTop) * 100}%`, background: 'var(--acento)' }} /></span>
             <span>{l.veiculos}</span>
           </li>
         ))}
