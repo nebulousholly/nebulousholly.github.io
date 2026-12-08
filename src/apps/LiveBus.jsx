@@ -6,7 +6,7 @@ import { IconeBusca, IconeSeta } from '../Icons'
 import { useGps, useLinhas, INTERVALO, consumirLinhaPedida } from '../gps'
 
 // LiveBus dentro do portfólio: escolha uma linha do BRT e veja o traçado oficial
-// (GTFS da prefeitura) com os ônibus se movendo ao vivo pelo GPS público.
+// (GTFS da prefeitura) com os ônibus se movendo pelo GPS público.
 
 const RIO = [-22.93, -43.43]
 
@@ -146,10 +146,7 @@ export default function LiveBus() {
       <aside className="lb__painel">
         <header className="lb__topo">
           <strong>LiveBus</strong>
-          <span className={`lb__status${aoVivo ? ' is-vivo' : ''}`}>
-            <i aria-hidden="true" />
-            {aoVivo === null ? 'Conectando' : aoVivo ? 'Ao vivo' : `Leitura das ${hora?.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) ?? '--'}`}
-          </span>
+          {aoVivo === false && hora && <span className="lb__status">Leitura das {hora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>}
         </header>
 
         {!linha && (
@@ -158,14 +155,14 @@ export default function LiveBus() {
               <IconeBusca />
               <input type="search" placeholder="Qual ônibus? Linha ou destino" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar linha do BRT" autoFocus />
             </label>
-            <p className="lb__dica">{veiculos.length ? `${veiculos.length} BRTs no mapa agora. Escolha uma linha:` : 'Carregando os ônibus…'}</p>
+            <p className="lb__dica">{veiculos.length ? `${veiculos.length} BRTs no mapa. Escolha uma linha:` : 'Carregando os ônibus…'}</p>
             <ul className="lb__linhas">
               {linhas === null && <li className="vazio">Carregando linhas…</li>}
               {lista.map((l) => (
                 <li key={l.linha}>
                   <button onClick={() => escolher(l.linha)}>
                     <span className="lb__num" style={{ '--cor': l.cor }}>{l.linha}</span>
-                    <span className="lb__nome">{l.nome}<small>{contagem[l.linha] ? `${contagem[l.linha]} ônibus agora` : 'Sem ônibus agora'}</small></span>
+                    <span className="lb__nome">{l.nome}<small>{contagem[l.linha] ? `${contagem[l.linha]} ônibus` : 'Sem ônibus'}</small></span>
                   </button>
                 </li>
               ))}
@@ -189,7 +186,7 @@ export default function LiveBus() {
               </div>
             )}
             <dl className="lb__nums">
-              <div><dt>ônibus agora</dt><dd>{doSel.length}</dd></div>
+              <div><dt>ônibus</dt><dd>{doSel.length}</dd></div>
               <div><dt>em movimento</dt><dd>{rodando.length}</dd></div>
               <div><dt>km/h em média</dt><dd>{rodando.length ? num(rodando.reduce((a, v) => a + v.vel, 0) / rodando.length) : '--'}</dd></div>
             </dl>
@@ -205,7 +202,7 @@ export default function LiveBus() {
         )}
 
         <footer className="lb__rodape">
-          {aoVivo === false && <p>O GPS ao vivo não está disponível aqui; os ônibus mostram a última leitura salva.</p>}
+          {aoVivo === false && <p>Sem GPS agora; os ônibus mostram a última leitura salva.</p>}
           <a href={projeto.link} target="_blank" rel="noreferrer">Código do LiveBus no GitHub <IconeSeta /></a>
         </footer>
       </aside>

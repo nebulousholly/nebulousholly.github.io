@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { TEMAS } from './temas'
-import { perfil, projetos, experiencias, competencias } from './data'
+import { perfil } from './data'
 
 export function TemaWidget({ tema, setTema }) {
   return (
@@ -43,10 +43,7 @@ export function ClimaWidget() {
   }, [])
   return (
     <div className="widget">
-      <div className="widget__topo">
-        <p className="widget__rotulo">{perfil.cidade}</p>
-        <span className="status"><i aria-hidden="true" /> Aberto a vagas</span>
-      </div>
+      <p className="widget__rotulo">{perfil.cidade}</p>
       {clima === null && <p className="widget__grande widget__grande--vazio">--°</p>}
       {clima === false && <p className="widget__sub">Clima indisponível agora.</p>}
       {clima && (
@@ -55,22 +52,6 @@ export function ClimaWidget() {
           <p className="widget__sub">{descreverCeu(clima.weather_code)}, vento de {Math.round(clima.wind_speed_10m)} km/h</p>
         </>
       )}
-    </div>
-  )
-}
-
-export function NumerosWidget() {
-  const itens = [
-    [projetos.length, 'Projetos'],
-    [new Set(experiencias.map((e) => e.empresa)).size, 'Empresas'],
-    [competencias.reduce((n, c) => n + c.itens.length, 0), 'Competências'],
-  ]
-  return (
-    <div className="widget">
-      <p className="widget__rotulo">Em números</p>
-      <dl className="numeros">
-        {itens.map(([n, r]) => <div key={r}><dt>{r}</dt><dd>{n}</dd></div>)}
-      </dl>
     </div>
   )
 }
@@ -93,7 +74,7 @@ export function EstacaoWidget({ onAbrir }) {
         {linha && <span className="lb__num" style={{ '--cor': linha.cor }}>{linha.linha}</span>}
       </div>
       {!linha && <p className="widget__sub">Carregando a linha…</p>}
-      {linha && aoVivo === false && <p className="widget__sub">A previsão de chegada funciona com o GPS ao vivo, que está fora do ar agora.</p>}
+      {linha && aoVivo === false && <p className="widget__sub">Previsão indisponível agora. Tentando de novo em 1 minuto.</p>}
       {linha && aoVivo !== false && (
         <ul className="estw">
           {sentidos.map((s) => {
@@ -111,8 +92,7 @@ export function EstacaoWidget({ onAbrir }) {
           })}
         </ul>
       )}
-      <div className="widget__rodape">
-        <span className="widget__sub">{aoVivo ? 'Estimativa ao vivo' : ''}</span>
+      <div className="widget__rodape widget__rodape--direita">
         <button className="widget__link" onClick={abrir}>Ver no mapa <span aria-hidden="true">→</span></button>
       </div>
     </div>

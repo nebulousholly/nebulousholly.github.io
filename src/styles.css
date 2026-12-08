@@ -140,8 +140,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .widget__rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
 .widget__link { border: 0; background: none; padding: 0; font-size: 0.74rem; color: var(--tinta-2); }
 .widget__link:hover { color: var(--tinta); }
-.status { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-weight: 600; color: #1F9D55; }
-.status i { width: 7px; height: 7px; border-radius: 50%; background: #2BC16A; box-shadow: 0 0 0 3px rgba(43, 193, 106, 0.2); }
 
 .temas { display: flex; gap: 0.55rem; }
 .temas__bola { width: 24px; height: 24px; border-radius: 50%; border: 0; padding: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
@@ -576,11 +574,7 @@ a.contato__linha:hover { border-color: var(--acento); }
 .lb__painel { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--linha); background: var(--papel); }
 .lb__topo { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem 0.5rem; }
 .lb__topo strong { font-size: 1.15rem; letter-spacing: -0.02em; }
-.lb__status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 600; color: var(--tinta-2); }
-.lb__status i { width: 8px; height: 8px; border-radius: 50%; background: #AEAEB2; }
-.lb__status.is-vivo { color: #D0342C; }
-.lb__status.is-vivo i { background: #E0463A; animation: piscar 1.6s ease-in-out infinite; }
-@keyframes piscar { 50% { box-shadow: 0 0 0 5px rgba(224, 70, 58, 0.18); } }
+.lb__status { font-size: 0.72rem; font-weight: 600; color: var(--tinta-2); }
 .lb__busca { flex: none; margin: 0.2rem 1rem 0; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
 .lb__dica { margin: 0.7rem 1rem 0.4rem !important; font-size: 0.75rem; color: var(--tinta-2); }
 .lb__linhas { list-style: none; margin: 0; padding: 0 0.5rem 0.5rem; overflow: auto; flex: 1; }
@@ -648,3 +642,5 @@ a.contato__linha:hover { border-color: var(--acento); }
   padding: 0.3rem 0.5rem; border-radius: 999px; letter-spacing: 0;
 }
 .widget--musica iframe { display: block; border-radius: 12px; margin-top: 0.4rem; }
+
+.widget__rodape--direita { justify-content: flex-end; }

@@ -27,19 +27,6 @@ const LAT = [-23.03, -22.8], LON = [-43.72, -43.16]
 const projetar = (la, lo, W, H) => [((lo - LON[0]) / (LON[1] - LON[0])) * W, ((LAT[1] - la) / (LAT[1] - LAT[0])) * H]
 
 // Minimapa simples para o widget.
-export function MiniMapa({ pontos, altura = 120 }) {
-  const W = 300, H = altura
-  return (
-    <svg className="minimapa" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Posição dos BRTs no mapa do Rio">
-      {pontos.map(([la, lo, vel], i) => {
-        const [x, y] = projetar(la, lo, W, H)
-        if (x < 0 || x > W || y < 0 || y > H) return null
-        return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={vel > 3 ? 1.9 : 1.4} fill={vel > 3 ? 'var(--acento)' : 'rgba(120,120,120,.45)'} />
-      })}
-    </svg>
-  )
-}
-
 // Mapa interativo: ônibus em movimento pulsam; passar o mouse mostra linha e velocidade.
 export function MapaBrt({ dados, linha = null, compacto = false }) {
   const W = 600, H = 268
@@ -70,30 +57,6 @@ export function MapaBrt({ dados, linha = null, compacto = false }) {
           Linha {foco.l}<br /><span>{foco.vel > 3 ? `${foco.vel} km/h` : 'parado'}</span>
         </div>
       )}
-    </div>
-  )
-}
-
-export function BrtWidget({ onAbrir }) {
-  const { dados, erro } = useBrt()
-  return (
-    <div className="widget">
-      <p className="widget__rotulo">BRT Rio, agora</p>
-      <div className="brtw">
-        <span className="brtw__icone" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="3" width="16" height="15" rx="3" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M4 11h16M8 21v-3M16 21v-3" stroke="currentColor" strokeWidth="2" /><circle cx="8" cy="14.5" r="1.2" fill="currentColor" /><circle cx="16" cy="14.5" r="1.2" fill="currentColor" /></svg>
-        </span>
-        <div>
-          {dados && <p className="brtw__titulo">{dados.em_movimento} ônibus rodando</p>}
-          {dados && <p className="widget__sub">de {dados.frota} com GPS ativo, média de {num(dados.velocidade_media_kmh)} km/h</p>}
-          {!dados && <p className="widget__sub">{erro ? 'Sem dados do BRT agora.' : 'Carregando…'}</p>}
-        </div>
-      </div>
-      {dados && <MiniMapa pontos={dados.pontos} altura={70} />}
-      <div className="widget__rodape">
-        <span className="widget__sub">{dados ? `Atualizado às ${hora(dados.atualizado_em)}` : ''}</span>
-        <button className="widget__link" onClick={onAbrir}>Abrir o painel <span aria-hidden="true">→</span></button>
-      </div>
     </div>
   )
 }
