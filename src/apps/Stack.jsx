@@ -1,85 +1,67 @@
 import { useState } from 'react'
-import { etapas } from '../data'
+import {
+  siPostgresql, siSqlite, siPandas, siNumpy, siJupyter, siPython, siN8n, siFastapi, siOpenapiinitiative, siScikitlearn,
+  siJavascript, siTypescript, siReact, siNextdotjs, siNodedotjs, siPrisma, siHtml5, siLeaflet,
+  siGit, siGithub, siGithubactions, siDocker, siUml, siScrumalliance, siShopee, siTiktok,
+} from 'simple-icons'
+import { minhaStack } from '../data'
+import { IconeBusca } from '../Icons'
 
-// Tabela periódica dos dados: cada ferramenta é um "elemento", colorido pela etapa.
-// Cheio = já usei; apagado = no radar.
-const todas = etapas.flatMap((e) => e.ferramentas.map((f) => ({ ...f, etapa: e })))
-todas.forEach((f, i) => { f.n = i + 1 })
-const usadas = todas.filter((f) => f.onde.length)
+const LOGOS = {
+  postgresql: siPostgresql, sqlite: siSqlite, pandas: siPandas, numpy: siNumpy, jupyter: siJupyter, python: siPython,
+  n8n: siN8n, fastapi: siFastapi, openapiinitiative: siOpenapiinitiative, scikitlearn: siScikitlearn,
+  javascript: siJavascript, typescript: siTypescript, react: siReact, nextdotjs: siNextdotjs, nodedotjs: siNodedotjs,
+  prisma: siPrisma, html5: siHtml5, leaflet: siLeaflet, git: siGit, github: siGithub, githubactions: siGithubactions,
+  docker: siDocker, uml: siUml, scrumalliance: siScrumalliance, shopee: siShopee, tiktok: siTiktok,
+}
 
-function Elemento({ f, grande, sel, onClick }) {
-  const uso = f.onde.length > 0
-  const Tag = onClick ? 'button' : 'div'
+// Ícone no estilo dos Ajustes do Mac: quadrado arredondado com o logo em branco sobre a cor da marca.
+function Logo({ item }) {
+  const icone = item.logo && LOGOS[item.logo]
+  const cor = icone ? `#${icone.hex}` : item.cor
   return (
-    <Tag
-      className={`elem${uso ? ' is-uso' : ''}${grande ? ' elem--grande' : ''}${sel ? ' is-sel' : ''}`}
-      style={{ '--c': f.etapa.cor }}
-      onClick={onClick}
-      aria-pressed={onClick ? sel : undefined}
-      aria-label={onClick ? `${f.nome}${uso ? `, usei em ${f.onde.length} lugares` : ', no radar'}` : undefined}
-    >
-      <span className="elem__n">{f.n}</span>
-      {uso && <span className="elem__uso">{f.onde.length}</span>}
-      <span className="elem__sim">{f.sim}</span>
-      <span className="elem__nome">{f.nome}</span>
-    </Tag>
+    <span className="lista-stack__logo" style={{ background: item.fundo || cor }} aria-hidden="true">
+      {icone
+        ? <svg viewBox="0 0 24 24"><path d={icone.path} fill="#fff" /></svg>
+        : <b style={{ color: item.fundo ? item.cor : '#fff' }}>{item.sigla}</b>}
+    </span>
   )
 }
 
 export default function Stack() {
-  const [etapa, setEtapa] = useState('todas')
-  const [soUso, setSoUso] = useState(false)
-  const [sel, setSel] = useState('Python')
-
-  const lista = todas.filter((f) => (etapa === 'todas' || f.etapa.id === etapa) && (!soUso || f.onde.length))
-  const atual = todas.find((f) => f.nome === sel)
+  const [busca, setBusca] = useState('')
+  const q = busca.trim().toLowerCase()
+  const grupos = minhaStack
+    .map((g) => ({ ...g, itens: g.itens.filter((i) => !q || `${i.nome} ${i.onde.join(' ')}`.toLowerCase().includes(q)) }))
+    .filter((g) => g.itens.length)
+  const total = minhaStack.reduce((n, g) => n + g.itens.length, 0)
 
   return (
-    <div className="tabela">
-      <header className="tabela__cab">
-        <div>
-          <h2>Stack de dados</h2>
-          <p className="cab__sub">{usadas.length} de {todas.length} ferramentas de analista de dados já estão no meu dia a dia.</p>
-        </div>
-        <label className="tabela__so">
-          <input type="checkbox" checked={soUso} onChange={(e) => setSoUso(e.target.checked)} />
-          Só o que uso
+    <div className="lista-stack">
+      <header className="lista-stack__cab">
+        <h2>Stack</h2>
+        <p className="cab__sub">{total} ferramentas que uso no trabalho, nos projetos e que estudei na faculdade</p>
+        <label className="busca lista-stack__busca">
+          <IconeBusca />
+          <input type="search" placeholder="Buscar ferramenta ou lugar" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar na stack" />
         </label>
       </header>
 
-      <div className="tabela__etapas" role="group" aria-label="Etapa">
-        <button aria-pressed={etapa === 'todas'} onClick={() => setEtapa('todas')}>Todas</button>
-        {etapas.map((e) => (
-          <button key={e.id} aria-pressed={etapa === e.id} style={{ '--c': e.cor }} onClick={() => setEtapa(e.id)}>
-            <i aria-hidden="true" />{e.nome}
-          </button>
-        ))}
-      </div>
-
-      <div className="tabela__corpo">
-        <div className="tabela__grade">
-          {lista.map((f) => <Elemento key={f.nome} f={f} sel={sel === f.nome} onClick={() => setSel(f.nome)} />)}
-        </div>
-
-        {atual && (
-          <aside className="tabela__ficha" style={{ '--c': atual.etapa.cor }}>
-            <Elemento f={atual} grande />
-            <div>
-              <p className="tabela__etapa">{atual.etapa.nome}</p>
-              <h3>{atual.nome}</h3>
-              <p>{atual.desc}</p>
-              {atual.onde.length ? (
-                <>
-                  <p className="tabela__rotulo">Onde usei</p>
-                  <ul className="tabela__onde">{atual.onde.map((o) => <li key={o}>{o}</li>)}</ul>
-                </>
-              ) : (
-                <p className="tabela__radar">No radar: ainda não usei em trabalho ou projeto.</p>
-              )}
-            </div>
-          </aside>
-        )}
-      </div>
+      {grupos.map((g) => (
+        <section key={g.area} className="lista-stack__grupo">
+          <h3>{g.area}</h3>
+          <ul>
+            {g.itens.map((i) => (
+              <li key={i.nome}>
+                <Logo item={i} />
+                <span className="lista-stack__nome">{i.nome}</span>
+                <span className="lista-stack__onde">{i.onde.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {!grupos.length && <p className="vazio">Nada com “{busca}”.</p>}
     </div>
   )
 }

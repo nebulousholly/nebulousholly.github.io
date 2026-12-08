@@ -128,102 +128,72 @@ export const certificados = [
   { nome: 'Técnico em Assistente Administrativo', emissor: 'Senac RJ', ano: 2025, link: null },
 ]
 
-// Stack de dados: o caminho do dado, da coleta à decisão.
-// 'onde' lista onde já usei (experiências e projetos). Vazio = ainda no radar.
-export const etapas = [
+// Minha stack, por área. 'logo' = nome do ícone (simple-icons); sem logo, aparece a sigla na cor.
+// 'onde' = onde usei (experiências, projetos ou faculdade).
+export const minhaStack = [
   {
-    id: 'coleta', cor: '#D9921E', nome: 'Coleta e integração', resumo: 'Trazer o dado de onde ele nasce',
-    ferramentas: [
-      { nome: 'APIs REST', sim: 'Api', desc: 'Buscar dados de sistemas e serviços externos.', onde: ['DM9', 'LiveBus', 'Dashboard de vendas'] },
-      { nome: 'n8n', sim: 'N8', desc: 'Automatizar fluxos que movem dados entre sistemas.', onde: ['DM9'] },
-      { nome: 'Dados abertos (GTFS)', sim: 'Gt', desc: 'Dados públicos, como horários e trajetos de transporte.', onde: ['LiveBus', 'Este portfólio'] },
-      { nome: 'Web scraping', sim: 'Ws', desc: 'Extrair dados de páginas web (BeautifulSoup, Playwright).', onde: [] },
-      { nome: 'Airbyte', sim: 'Ab', desc: 'Conectores prontos para levar dados até o banco.', onde: [] },
+    area: 'Dados e BI',
+    itens: [
+      { nome: 'SQL', sigla: 'SQL', cor: '#336791', onde: ['DM9', 'Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'PostgreSQL', logo: 'postgresql', onde: ['DM9', 'Dashboard de vendas'] },
+      { nome: 'SQLite', logo: 'sqlite', onde: ['Este portfólio'] },
+      { nome: 'Power BI', sigla: 'BI', cor: '#E8B400', onde: ['DM9'] },
+      { nome: 'Excel', sigla: 'X', cor: '#217346', onde: ['DM9', 'Rio Terminais'] },
+      { nome: 'Pandas', logo: 'pandas', onde: ['Faculdade'] },
+      { nome: 'NumPy', logo: 'numpy', onde: ['Faculdade'] },
+      { nome: 'Jupyter', logo: 'jupyter', onde: ['Faculdade'] },
+      { nome: 'Matplotlib', sigla: 'Mp', cor: '#11557C', onde: ['Faculdade'] },
     ],
   },
   {
-    id: 'armazenamento', cor: '#2F6FB0', nome: 'Bancos e SQL', resumo: 'Guardar e consultar',
-    ferramentas: [
-      { nome: 'SQL', sim: 'Sq', desc: 'A língua para consultar e cruzar dados.', onde: ['DM9', 'Dashboard de vendas', 'Este portfólio'] },
-      { nome: 'PostgreSQL', sim: 'Pg', desc: 'Banco relacional de código aberto.', onde: ['DM9', 'Dashboard de vendas'] },
-      { nome: 'SQLite', sim: 'Sl', desc: 'Banco leve; roda até no navegador, como no Terminal SQL daqui.', onde: ['Este portfólio'] },
-      { nome: 'MySQL', sim: 'My', desc: 'Banco relacional muito usado em sistemas web.', onde: [] },
-      { nome: 'SQL Server', sim: 'Ms', desc: 'Banco da Microsoft, comum em empresas.', onde: [] },
-      { nome: 'Oracle (PL/SQL)', sim: 'Or', desc: 'Banco corporativo e sua linguagem de procedures.', onde: [] },
-      { nome: 'BigQuery', sim: 'Bq', desc: 'Data warehouse do Google Cloud.', onde: [] },
-      { nome: 'Snowflake', sim: 'Sf', desc: 'Data warehouse na nuvem.', onde: [] },
-      { nome: 'MongoDB', sim: 'Mg', desc: 'Banco de documentos (NoSQL).', onde: [] },
+    area: 'Python e automação',
+    itens: [
+      { nome: 'Python', logo: 'python', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas'] },
+      { nome: 'n8n', logo: 'n8n', onde: ['DM9'] },
+      { nome: 'FastAPI', logo: 'fastapi', onde: ['LiveBus', 'Comparador de Textos'] },
+      { nome: 'APIs REST', logo: 'openapiinitiative', onde: ['DM9', 'LiveBus', 'Dashboard de vendas'] },
+      { nome: 'scikit-learn (TF-IDF)', logo: 'scikitlearn', onde: ['Comparador de Textos'] },
     ],
   },
   {
-    id: 'transformacao', cor: '#7A5BC4', nome: 'Transformação (ETL)', resumo: 'Limpar, juntar e preparar',
-    ferramentas: [
-      { nome: 'Python', sim: 'Py', desc: 'Linguagem para tratar dados e automatizar rotinas.', onde: ['DM9', 'LiveBus', 'Comparador de Textos', 'Redija', 'Dashboard de vendas', 'Este portfólio'] },
-      { nome: 'Limpeza de dados', sim: 'Ld', desc: 'Corrigir, padronizar e validar antes de analisar.', onde: ['DM9', 'LiveBus'] },
-      { nome: 'Pandas', sim: 'Pd', desc: 'Biblioteca Python para tabelas e análise.', onde: [] },
-      { nome: 'Power Query', sim: 'Pq', desc: 'Tratamento de dados dentro do Excel e do Power BI.', onde: [] },
-      { nome: 'dbt', sim: 'Db', desc: 'Transformações em SQL com versionamento e testes.', onde: [] },
-      { nome: 'Apache Airflow', sim: 'Af', desc: 'Agendar e orquestrar pipelines.', onde: [] },
-      { nome: 'Apache Spark', sim: 'Sp', desc: 'Processar grandes volumes de dados (PySpark).', onde: [] },
-      { nome: 'Databricks', sim: 'Dk', desc: 'Plataforma de dados e Spark na nuvem.', onde: [] },
+    area: 'Web',
+    itens: [
+      { nome: 'JavaScript', logo: 'javascript', onde: ['Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'TypeScript', logo: 'typescript', onde: ['Faculdade', 'Projetos pessoais'] },
+      { nome: 'React', logo: 'react', onde: ['Comparador de Textos', 'Este portfólio'] },
+      { nome: 'Next.js', logo: 'nextdotjs', onde: ['LiveBus'] },
+      { nome: 'Node.js', logo: 'nodedotjs', onde: ['Faculdade', 'Projetos pessoais'] },
+      { nome: 'Prisma', logo: 'prisma', onde: ['Faculdade', 'Projetos pessoais'] },
+      { nome: 'HTML e CSS', logo: 'html5', onde: ['Dashboard de vendas', 'Este portfólio'] },
+      { nome: 'Leaflet', logo: 'leaflet', onde: ['LiveBus', 'Este portfólio'] },
     ],
   },
   {
-    id: 'analise', cor: '#1F8F75', nome: 'Análise e estatística', resumo: 'Encontrar o que os números dizem',
-    ferramentas: [
-      { nome: 'Excel', sim: 'Xl', desc: 'Planilhas, tabelas dinâmicas e fórmulas.', onde: ['DM9', 'Rio Terminais'] },
-      { nome: 'KPIs', sim: 'Kp', desc: 'Definir e acompanhar os indicadores que importam.', onde: ['DM9', 'BM Atacadista', 'Rio Terminais'] },
-      { nome: 'NLP e TF-IDF', sim: 'Nl', desc: 'Medir e comparar textos com processamento de linguagem.', onde: ['Comparador de Textos', 'Redija'] },
-      { nome: 'Google Sheets', sim: 'Gs', desc: 'Planilhas colaborativas na nuvem.', onde: [] },
-      { nome: 'Estatística', sim: 'Es', desc: 'Média, dispersão, correlação e testes de hipótese.', onde: [] },
-      { nome: 'NumPy', sim: 'Np', desc: 'Cálculo numérico em Python.', onde: [] },
-      { nome: 'Jupyter', sim: 'Ju', desc: 'Cadernos para explorar dados passo a passo.', onde: [] },
-      { nome: 'scikit-learn', sim: 'Sk', desc: 'Modelos de machine learning em Python.', onde: [] },
-      { nome: 'Testes A/B', sim: 'Ts', desc: 'Comparar duas versões e medir qual funciona melhor.', onde: [] },
+    area: 'Infra e ferramentas',
+    itens: [
+      { nome: 'Git', logo: 'git', onde: ['Todos os projetos'] },
+      { nome: 'GitHub', logo: 'github', onde: ['Todos os projetos'] },
+      { nome: 'GitHub Actions', logo: 'githubactions', onde: ['Este portfólio'] },
+      { nome: 'Docker', logo: 'docker', onde: ['LiveBus'] },
+      { nome: 'Zabbix', sigla: 'Z', cor: '#D40000', onde: ['Olá Fibra'] },
     ],
   },
   {
-    id: 'visualizacao', cor: '#D0553B', nome: 'Visualização e BI', resumo: 'Mostrar para quem decide',
-    ferramentas: [
-      { nome: 'Power BI', sim: 'Bi', desc: 'Dashboards e relatórios da Microsoft.', onde: ['DM9'] },
-      { nome: 'Dashboards web', sim: 'Dw', desc: 'Painéis próprios em JavaScript, sob medida.', onde: ['Dashboard de vendas', 'LiveBus', 'Este portfólio'] },
-      { nome: 'Leaflet', sim: 'Lf', desc: 'Mapas interativos, como o do LiveBus.', onde: ['LiveBus', 'Este portfólio'] },
-      { nome: 'DAX', sim: 'Dx', desc: 'Linguagem de medidas e cálculos do Power BI.', onde: [] },
-      { nome: 'Tableau', sim: 'Tb', desc: 'Ferramenta de BI e visualização.', onde: [] },
-      { nome: 'Looker Studio', sim: 'Lk', desc: 'Relatórios gratuitos do Google.', onde: [] },
-      { nome: 'Metabase', sim: 'Mb', desc: 'BI de código aberto direto sobre o banco.', onde: [] },
-      { nome: 'Matplotlib e Seaborn', sim: 'Mp', desc: 'Gráficos em Python.', onde: [] },
-      { nome: 'Plotly', sim: 'Pl', desc: 'Gráficos interativos em Python e JavaScript.', onde: [] },
+    area: 'Engenharia de software',
+    itens: [
+      { nome: 'UML', logo: 'uml', onde: ['Faculdade'] },
+      { nome: 'Scrum', logo: 'scrumalliance', onde: ['Faculdade'] },
     ],
   },
   {
-    id: 'engenharia', cor: '#4F6275', nome: 'Engenharia e nuvem', resumo: 'Fazer tudo rodar sozinho',
-    ferramentas: [
-      { nome: 'Git e GitHub', sim: 'Gh', desc: 'Versionar código e colaborar.', onde: ['LiveBus', 'Comparador de Textos', 'Redija', 'Este portfólio'] },
-      { nome: 'GitHub Actions', sim: 'Ga', desc: 'Automatizar tarefas, como a coleta de hora em hora do BRT.', onde: ['Este portfólio'] },
-      { nome: 'Docker', sim: 'Dc', desc: 'Empacotar aplicações para rodar em qualquer lugar.', onde: ['LiveBus'] },
-      { nome: 'FastAPI', sim: 'Fa', desc: 'Criar APIs em Python.', onde: ['LiveBus', 'Comparador de Textos'] },
-      { nome: 'JavaScript e React', sim: 'Js', desc: 'Interfaces web, como este portfólio.', onde: ['Comparador de Textos', 'Dashboard de vendas', 'Este portfólio'] },
-      { nome: 'Monitoramento (Zabbix)', sim: 'Zb', desc: 'Acompanhar servidores e redes em tempo real.', onde: ['Olá Fibra'] },
-      { nome: 'Linux', sim: 'Lx', desc: 'Sistema dos servidores e da maior parte da nuvem.', onde: [] },
-      { nome: 'AWS', sim: 'Aw', desc: 'Nuvem da Amazon (S3, Redshift, Glue).', onde: [] },
-      { nome: 'Azure', sim: 'Az', desc: 'Nuvem da Microsoft (Data Factory, Synapse).', onde: [] },
-      { nome: 'Google Cloud', sim: 'Gc', desc: 'Nuvem do Google.', onde: [] },
-    ],
-  },
-  {
-    id: 'negocio', cor: '#B0467A', nome: 'Negócio', resumo: 'Entender o que o dado significa',
-    ferramentas: [
-      { nome: 'Marketplaces', sim: 'Mk', desc: 'Operação na Shopee, no TikTok Shop e no Mercado Livre.', onde: ['BM Atacadista'] },
-      { nome: 'ACOS e TACOS', sim: 'Ac', desc: 'Retorno do investimento em anúncios.', onde: ['BM Atacadista'] },
-      { nome: 'Estoque e margem', sim: 'Em', desc: 'Controle de estoque, custo, margem e lucro.', onde: ['BM Atacadista', 'Rio Terminais'] },
-      { nome: 'Rotinas administrativas', sim: 'Ra', desc: 'Processos, documentos e controles do dia a dia.', onde: ['Rio Terminais'] },
+    area: 'E-commerce',
+    itens: [
+      { nome: 'Shopee', logo: 'shopee', onde: ['BM Atacadista'] },
+      { nome: 'Mercado Livre', sigla: 'ML', cor: '#2D3277', fundo: '#FFE600', onde: ['BM Atacadista'] },
+      { nome: 'TikTok Shop', logo: 'tiktok', onde: ['BM Atacadista'] },
     ],
   },
 ]
-
-// Lista simples (usada pelo Terminal SQL): só o que já uso.
-export const stack = etapas.flatMap((e) => e.ferramentas.filter((f) => f.onde.length).map((f) => ({ nome: f.nome, area: e.nome, onde: f.onde })))
 
 // App Estudando agora.
 export const estudos = [

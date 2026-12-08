@@ -782,59 +782,20 @@ a.contato__linha:hover { border-color: var(--acento); }
   .widgets > .widget:first-child { display: none; }
 }
 
-/* ---------- Stack de dados: tabela periódica ---------- */
-.janela__conteudo:has(.tabela), .mobile__conteudo:has(.tabela) { padding: 0; }
-.tabela { min-height: 100%; display: flex; flex-direction: column; }
-.tabela__cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.6rem 1rem; padding: 1.3rem 1.5rem 0.9rem; }
-.tabela__so { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--tinta-2); cursor: pointer; }
-.tabela__so input { accent-color: var(--acento); width: 15px; height: 15px; margin: 0; }
-.tabela__etapas { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 1.5rem 0.9rem; border-bottom: 1px solid var(--linha); }
-.tabela__etapas button {
-  flex: none; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.7rem; border-radius: 999px;
-  border: 1px solid var(--linha); background: #fff; font-size: 0.76rem; font-weight: 600; color: var(--tinta-2);
-}
-.tabela__etapas button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.tabela__etapas button[aria-pressed='true'] { background: #1D1D1F; border-color: #1D1D1F; color: #fff; }
-.tabela__corpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 236px; min-height: 0; }
-.tabela__grade { padding: 1rem 1.2rem 1.4rem 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; align-content: start; }
-
-.elem {
-  position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 0.3rem; border-radius: 8px; border: 1.5px dashed #CFCDC7; background: transparent; color: #A3A19B;
-  font: inherit; text-align: center; transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-button.elem:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1); }
-.elem.is-uso {
-  border: 0; color: #fff;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 88%, #fff), var(--c));
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 5px color-mix(in srgb, var(--c) 35%, transparent);
-}
-.elem.is-sel { outline: 2.5px solid #1D1D1F; outline-offset: 2px; }
-.elem__n { position: absolute; top: 4px; left: 6px; font-size: 0.6rem; font-weight: 600; opacity: 0.75; font-variant-numeric: tabular-nums; }
-.elem__uso {
-  position: absolute; top: 4px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; display: grid; place-items: center;
-  border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--c); font-size: 0.6rem; font-weight: 800;
-}
-.elem__sim { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.elem__nome { margin-top: 0.25rem; max-width: 100%; font-size: 0.56rem; font-weight: 600; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-
-.tabela__ficha { border-left: 1px solid var(--linha); padding: 1.2rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; background: #fff; }
-.elem--grande { width: 104px; border-radius: 12px; }
-.elem--grande .elem__sim { font-size: 2.3rem; }
-.elem--grande .elem__nome { font-size: 0.7rem; }
-.elem--grande .elem__n, .elem--grande .elem__uso { font-size: 0.7rem; }
-.tabela__ficha h3 { margin: 0.1rem 0 0.35rem !important; font-size: 1.15rem; }
-.tabela__ficha p { margin: 0 !important; font-size: 0.82rem; }
-.tabela__ficha .tabela__etapa { font-size: 0.72rem !important; font-weight: 700; color: var(--c); }
-.tabela__ficha .tabela__rotulo { margin-top: 0.9rem !important; font-size: 0.72rem !important; font-weight: 700; color: var(--tinta-2); }
-.tabela__onde { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.tabela__onde li { padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; background: color-mix(in srgb, var(--c) 12%, #fff); color: color-mix(in srgb, var(--c) 80%, #000); }
-.tabela__ficha .tabela__radar { margin-top: 0.8rem !important; padding: 0.5rem 0.6rem; border-radius: 7px; border: 1.5px dashed #CFCDC7; color: var(--tinta-2); }
-
-@container (max-width: 620px) {
-  .tabela__corpo { grid-template-columns: 1fr; }
-  .tabela__ficha { border-left: 0; border-top: 1px solid var(--linha); flex-direction: row; align-items: flex-start; order: -1; }
-  .elem--grande { width: 84px; flex: none; }
-  .tabela__cab, .tabela__etapas { padding-left: 1rem; padding-right: 1rem; }
-  .tabela__grade { padding-left: 1rem; padding-right: 1rem; }
+/* ---------- Stack: lista no estilo Ajustes ---------- */
+.lista-stack { max-width: 640px; margin: 0 auto; padding-bottom: 0.4rem; }
+.lista-stack__cab h2 { margin: 0; }
+.lista-stack__busca { margin: 0.9rem 0 0.2rem; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
+.lista-stack__grupo h3 { margin: 1.3rem 0 0.4rem 0.9rem !important; font-size: 0.78rem; font-weight: 600; color: var(--tinta-2); }
+.lista-stack__grupo ul { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04); overflow: hidden; }
+.lista-stack__grupo li { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.9rem; min-height: 2.6rem; position: relative; }
+.lista-stack__grupo li + li::before { content: ''; position: absolute; top: 0; left: 3.05rem; right: 0; height: 1px; background: rgba(0, 0, 0, 0.07); }
+.lista-stack__logo { flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+.lista-stack__logo svg { width: 15px; height: 15px; }
+.lista-stack__logo b { font-size: 0.62rem; font-weight: 800; letter-spacing: -0.02em; }
+.lista-stack__nome { flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 500; }
+.lista-stack__onde { flex: 0 1 auto; min-width: 0; text-align: right; font-size: 0.78rem; color: var(--tinta-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+@container (max-width: 460px) {
+  .lista-stack__grupo li { flex-wrap: wrap; row-gap: 0.1rem; }
+  .lista-stack__onde { flex-basis: 100%; text-align: left; padding-left: calc(26px + 0.75rem); max-width: none; white-space: normal; }
 }
