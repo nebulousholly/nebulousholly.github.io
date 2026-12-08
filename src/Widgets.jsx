@@ -85,7 +85,7 @@ export function EstacaoWidget({ onAbrir }) {
   const linha = linhas?.find((l) => l.linha === minhaEstacao.linha)
   const abrir = () => { pedirLinha(minhaEstacao.linha); onAbrir() }
   const sentidos = linha ? [...linha.sentidos].sort((a, b) => a.destino.localeCompare(b.destino)).reverse() : []
-  const texto = (m) => (m <= 0 ? 'chegando' : `${m} min`)
+  const texto = (m) => (m <= 0 ? 'instantes' : `${m} min`)
   return (
     <div className="widget">
       <div className="widget__topo">
@@ -102,8 +102,10 @@ export function EstacaoWidget({ onAbrir }) {
             return (
               <li key={s.direcao}>
                 <span className="estw__destino">Sentido {destino}</span>
-                <span className="estw__tempo">{aoVivo === null ? '…' : p[0] ? texto(p[0].minutos) : 'sem ônibus'}</span>
-                <span className="estw__depois">{p[1] ? `depois, ${texto(p[1].minutos)}` : ''}</span>
+                <span className="estw__depois">{p[1] ? `próximo em ${texto(p[1].minutos)}` : 'sem outro ônibus'}</span>
+                <span className={`estw__tempo${p[0] && p[0].minutos <= 0 ? ' is-chegando' : ''}`}>
+                  {aoVivo === null ? '…' : p[0] ? (p[0].minutos <= 0 ? 'Chegando' : <>{p[0].minutos}<small> min</small></>) : '--'}
+                </span>
               </li>
             )
           })}

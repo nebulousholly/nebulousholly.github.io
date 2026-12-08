@@ -630,9 +630,21 @@ a.contato__linha:hover { border-color: var(--acento); }
 .lb-fundo { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
 
 /* ---------- Widget da estação e de música ---------- */
-.estw { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
-.estw li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 0.05rem; }
-.estw__destino { font-size: 0.78rem; font-weight: 600; }
-.estw__tempo { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--acento-texto, var(--tinta)); }
-.estw__depois { grid-column: 1 / -1; font-size: 0.7rem; color: var(--tinta-2); min-height: 0.9em; }
+.estw { list-style: none; margin: 0.5rem 0 0.2rem; padding: 0; }
+.estw li {
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+  align-items: center; column-gap: 0.5rem; padding: 0.55rem 0;
+}
+.estw li + li { border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.estw__destino { grid-column: 1; grid-row: 1; white-space: nowrap; font-size: 0.8rem; font-weight: 600; line-height: 1.25; }
+.estw__depois { grid-column: 1; grid-row: 2; font-size: 0.7rem; color: var(--tinta-2); line-height: 1.3; }
+.estw__tempo {
+  grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end;
+  font-size: 1.45rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+.estw__tempo small { font-size: 0.75rem; font-weight: 600; color: var(--tinta-2); letter-spacing: 0; }
+.estw__tempo.is-chegando {
+  font-size: 0.7rem; font-weight: 700; color: #1E8E3E; background: rgba(52, 199, 89, 0.14);
+  padding: 0.3rem 0.5rem; border-radius: 999px; letter-spacing: 0;
+}
 .widget--musica iframe { display: block; border-radius: 12px; margin-top: 0.4rem; }

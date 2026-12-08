@@ -33,7 +33,10 @@ async function buscar() {
     } catch {
       publicar({ ...estado, aoVivo: false })
     }
-    return // sem ponte, não adianta repetir
+    // A fonte às vezes oscila: tenta o ao vivo de novo daqui a 1 minuto.
+    if (ouvintes.size) timer = setTimeout(buscar, 60000)
+    else ativo = false
+    return
   }
   if (ouvintes.size) timer = setTimeout(buscar, INTERVALO)
   else ativo = false
