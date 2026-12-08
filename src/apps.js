@@ -27,7 +27,7 @@ export const APPS = [
   { id: 'estudos', nome: 'Estudando agora', titulo: 'Estudando agora', Comp: Estudos, w: 640, h: 420, noDock: true },
   { id: 'posts', nome: 'Posts', titulo: 'Posts', Comp: Posts, w: 520, h: 420, noDock: true },
   { id: 'terminal', nome: 'Terminal SQL', titulo: 'Terminal SQL', Comp: Terminal, w: 720, h: 480 },
-  { id: 'livebus', nome: 'LiveBus', titulo: 'LiveBus', Comp: LiveBus, w: 760, h: 560 },
+  { id: 'livebus', nome: 'LiveBus', titulo: 'LiveBus: BRT ao vivo', Comp: LiveBus, w: 1040, h: 640 },
   { id: 'brt', nome: 'BRT agora', titulo: 'BRT Rio, agora', Comp: Brt, w: 900, h: 640 },
   { id: 'fotos', nome: 'Fotos', titulo: 'Fotos', Comp: Fotos, w: 680, h: 520 },
   { id: 'fundo', nome: 'Plano de fundo', titulo: 'Plano de fundo', Comp: Fundo, w: 600, h: 520, noDock: true },

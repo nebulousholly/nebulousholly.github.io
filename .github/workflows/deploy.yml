@@ -33,6 +33,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_GPS_URL: ${{ vars.VITE_GPS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
