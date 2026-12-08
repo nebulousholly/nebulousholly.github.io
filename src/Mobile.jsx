@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { APPS, appPorId } from './apps'
 import { icones } from './Icons'
-import { BrtWidget } from './apps/Brt'
+import { EstacaoWidget } from './Widgets'
 import { perfil } from './data'
 import Avatar from './Avatar'
 import useRelogio from './useRelogio'
@@ -37,7 +37,7 @@ export default function Mobile() {
         </div>
       </section>
 
-      <BrtWidget onAbrir={() => setAberto('brt')} />
+      <EstacaoWidget onAbrir={() => setAberto('livebus')} />
 
       <ul className="mobile__grade" aria-label="Aplicativos">
         {APPS.map((a) => (

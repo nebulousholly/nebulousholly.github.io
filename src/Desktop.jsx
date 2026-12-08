@@ -2,8 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { APPS, appPorId } from './apps'
 import { icones, IconeEmail, IconeGitHub, IconeLinkedIn, Logo } from './Icons'
 import Janela from './Janela'
-import { BrtWidget } from './apps/Brt'
-import { ClimaWidget, NumerosWidget, TemaWidget } from './Widgets'
+import { ClimaWidget, EstacaoWidget, MusicaWidget, TemaWidget } from './Widgets'
 import { perfil } from './data'
 import useRelogio from './useRelogio'
 import Avatar from './Avatar'
@@ -151,8 +150,8 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
         <aside className="widgets" aria-label="Widgets">
           <TemaWidget tema={tema} setTema={setTema} />
           <ClimaWidget />
-          <BrtWidget onAbrir={() => abrir('brt')} />
-          <NumerosWidget />
+          <EstacaoWidget onAbrir={() => abrir('livebus')} />
+          <MusicaWidget />
         </aside>
 
         <p className="rodape">© 2026 {perfil.nome}, {perfil.cidade}</p>

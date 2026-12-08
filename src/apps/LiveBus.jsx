@@ -3,56 +3,15 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { projetos } from '../data'
 import { IconeBusca, IconeSeta } from '../Icons'
+import { useGps, useLinhas, INTERVALO, consumirLinhaPedida } from '../gps'
 
 // LiveBus dentro do portfólio: escolha uma linha do BRT e veja o traçado oficial
 // (GTFS da prefeitura) com os ônibus se movendo ao vivo pelo GPS público.
 
-const GPS_URL = import.meta.env.VITE_GPS_URL || './api/gps'
-const INTERVALO = 15000
-const MAX_ATRASO = 10 * 60 * 1000
 const RIO = [-22.93, -43.43]
 
 const normalizar = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const num = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
-
-// Lê o GPS ao vivo; se a ponte não responder, usa o retrato de hora em hora do site.
-function useGps() {
-  const [estado, setEstado] = useState({ veiculos: [], aoVivo: null, hora: null })
-  useEffect(() => {
-    let vivo = true, timer = 0
-    const buscar = async () => {
-      try {
-        const r = await fetch(GPS_URL, { cache: 'no-store' })
-        if (!r.ok) throw new Error(r.status)
-        const d = await r.json()
-        const agora = Date.now()
-        const veiculos = (d.veiculos || d)
-          .filter((v) => agora - Number(v.dataHora) < MAX_ATRASO && v.latitude < -22.7 && v.latitude > -23.1 && v.longitude < -43.1 && v.longitude > -43.8)
-          .map((v) => ({ id: v.codigo, linha: String(v.linha), lat: +v.latitude, lon: +v.longitude, vel: +v.velocidade || 0, dir: +v.direcao || 0, sentido: v.sentido, quando: +v.dataHora }))
-        if (vivo) setEstado({ veiculos, aoVivo: true, hora: new Date() })
-      } catch {
-        try {
-          const d = await (await fetch('./data/brt.json')).json()
-          const veiculos = d.pontos.map(([lat, lon, vel, linha], i) => ({ id: `s${i}`, linha, lat, lon, vel, dir: null, quando: null }))
-          if (vivo) setEstado({ veiculos, aoVivo: false, hora: new Date(d.atualizado_em) })
-          return // sem ponte, não adianta repetir
-        } catch {
-          if (vivo) setEstado((e) => ({ ...e, aoVivo: false }))
-        }
-      }
-      if (vivo) timer = setTimeout(buscar, INTERVALO)
-    }
-    buscar()
-    return () => { vivo = false; clearTimeout(timer) }
-  }, [])
-  return estado
-}
-
-function useLinhas() {
-  const [linhas, setLinhas] = useState(null)
-  useEffect(() => { fetch('./data/brt_linhas.json').then((r) => r.json()).then(setLinhas).catch(() => setLinhas([])) }, [])
-  return linhas
-}
 
 const iconeOnibus = (linha, cor, dir) => L.divIcon({
   className: 'lb-onibus',
@@ -65,7 +24,7 @@ export default function LiveBus() {
   const linhas = useLinhas()
   const { veiculos, aoVivo, hora } = useGps()
   const [busca, setBusca] = useState('')
-  const [sel, setSel] = useState(null)
+  const [sel, setSel] = useState(consumirLinhaPedida)
   const [sentido, setSentido] = useState(0)
 
   const caixa = useRef(null)

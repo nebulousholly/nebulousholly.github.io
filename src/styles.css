@@ -628,3 +628,11 @@ a.contato__linha:hover { border-color: var(--acento); }
 }
 
 .lb-fundo { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
+
+/* ---------- Widget da estação e de música ---------- */
+.estw { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.estw li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 0.05rem; }
+.estw__destino { font-size: 0.78rem; font-weight: 600; }
+.estw__tempo { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--acento-texto, var(--tinta)); }
+.estw__depois { grid-column: 1 / -1; font-size: 0.7rem; color: var(--tinta-2); min-height: 0.9em; }
+.widget--musica iframe { display: block; border-radius: 12px; margin-top: 0.4rem; }

@@ -74,3 +74,70 @@ export function NumerosWidget() {
     </div>
   )
 }
+
+// ---------- Estação de casa: quanto falta para o próximo BRT ----------
+import { useGps, useLinhas, previsoes, pedirLinha } from './gps'
+import { minhaEstacao, musica } from './data'
+
+export function EstacaoWidget({ onAbrir }) {
+  const linhas = useLinhas()
+  const { veiculos, aoVivo } = useGps()
+  const linha = linhas?.find((l) => l.linha === minhaEstacao.linha)
+  const abrir = () => { pedirLinha(minhaEstacao.linha); onAbrir() }
+  const sentidos = linha ? [...linha.sentidos].sort((a, b) => a.destino.localeCompare(b.destino)).reverse() : []
+  const texto = (m) => (m <= 0 ? 'chegando' : `${m} min`)
+  return (
+    <div className="widget">
+      <div className="widget__topo">
+        <p className="widget__rotulo">{minhaEstacao.estacao}</p>
+        {linha && <span className="lb__num" style={{ '--cor': linha.cor }}>{linha.linha}</span>}
+      </div>
+      {!linha && <p className="widget__sub">Carregando a linha…</p>}
+      {linha && aoVivo === false && <p className="widget__sub">A previsão de chegada funciona com o GPS ao vivo, que está fora do ar agora.</p>}
+      {linha && aoVivo !== false && (
+        <ul className="estw">
+          {sentidos.map((s) => {
+            const p = aoVivo ? previsoes(s, minhaEstacao.estacao, veiculos, linha.linha) : []
+            const destino = s.destino.replace(/^(Terminal|Estação) /, '')
+            return (
+              <li key={s.direcao}>
+                <span className="estw__destino">Sentido {destino}</span>
+                <span className="estw__tempo">{aoVivo === null ? '…' : p[0] ? texto(p[0].minutos) : 'sem ônibus'}</span>
+                <span className="estw__depois">{p[1] ? `depois, ${texto(p[1].minutos)}` : ''}</span>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      <div className="widget__rodape">
+        <span className="widget__sub">{aoVivo ? 'Estimativa ao vivo' : ''}</span>
+        <button className="widget__link" onClick={abrir}>Ver no mapa <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  )
+}
+
+// ---------- Música: player oficial do Spotify ----------
+const idPlaylist = (url) => url.match(/playlist[/:]([A-Za-z0-9]+)/)?.[1]
+
+export function MusicaWidget() {
+  const id = idPlaylist(musica.spotify || '')
+  return (
+    <div className="widget widget--musica">
+      <p className="widget__rotulo">Tocando no meu fone</p>
+      {id ? (
+        <iframe
+          title="Playlist do Spotify"
+          src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0`}
+          width="100%"
+          height="152"
+          frameBorder="0"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        />
+      ) : (
+        <p className="widget__sub">A playlist aparece aqui assim que o link for adicionado.</p>
+      )}
+    </div>
+  )
+}

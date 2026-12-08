@@ -160,3 +160,10 @@ export const posts = [
     link: 'https://www.linkedin.com/in/alexsanderdias/recent-activity/all/',
   },
 ]
+
+// Widget da estação: a linha e a estação mais perto de casa.
+export const minhaEstacao = { linha: '17', estacao: 'Parque São Paulo' }
+
+// Widget de música: cole aqui o link de uma playlist pública do Spotify
+// (Compartilhar > Copiar link da playlist). Vazio = widget mostra o aviso.
+export const musica = { spotify: '' }
