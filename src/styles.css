@@ -648,6 +648,8 @@ a.contato__linha:hover { border-color: var(--acento); }
 .desktop__corpo { grid-template-rows: minmax(0, 1fr); }
 .desktop__esq, .widgets { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .desktop__esq::-webkit-scrollbar, .widgets::-webkit-scrollbar { display: none; }
+/* Folga para a rolagem não cortar o contorno e a sombra do avatar (nada muda de lugar) */
+.desktop__esq { padding: 14px; margin: -14px; }
 .widgets { grid-column: -2; padding-bottom: 0.5rem; }
 .icones { grid-template-columns: repeat(auto-fill, 100px); }
 
