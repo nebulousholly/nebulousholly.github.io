@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { APPS, appPorId } from './apps'
-import { icones, IconeEmail, IconeGitHub, IconeLinkedIn, Logo } from './Icons'
+import { icones, IconeEmail, IconeGitHub, IconeLinkedIn } from './Icons'
 import Janela from './Janela'
 import { ClimaWidget, EstacaoWidget, MusicaWidget, TemaWidget } from './Widgets'
 import { perfil } from './data'
@@ -131,7 +131,7 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
     <Sistema.Provider value={{ ...sistema, abrir }}>
     <div className="desktop">
       <header className="menubar">
-        <span className="menubar__marca"><Logo /> {perfil.nome}</span>
+        <span className="menubar__marca">{perfil.nome}</span>
         <nav className="menubar__menus" aria-label="Menus">
           {Object.entries(menus).map(([r, itens]) => <Menu key={r} rotulo={r} itens={itens} aberto={menu} setAberto={setMenu} />)}
         </nav>
