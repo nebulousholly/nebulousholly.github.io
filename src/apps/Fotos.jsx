@@ -28,8 +28,8 @@ export default function Fotos() {
     return (
       <figure className="foto-aberta">
         <button className="botao-claro" onClick={() => setAberta(null)}>Voltar para a galeria</button>
-        <img src={f.src} alt={f.legenda} />
-        <figcaption>{f.legenda} <span>{aberta + 1} de {fotos.length}, use as setas</span></figcaption>
+        <img src={f.src} alt={`Foto ${aberta + 1}`} />
+        <figcaption><span>{aberta + 1} de {fotos.length}, use as setas</span></figcaption>
       </figure>
     )
   }
@@ -43,8 +43,8 @@ export default function Fotos() {
       <ul className="galeria">
         {fotos.map((f, i) => (
           <li key={f.src}>
-            <button onClick={() => setAberta(i)} aria-label={`Abrir foto: ${f.legenda}`}>
-              <img src={f.src} alt="" loading="lazy" />
+            <button onClick={() => setAberta(i)} aria-label={`Abrir foto ${i + 1}`}>
+              <img src={f.src} alt="" loading="lazy" style={f.posicao ? { objectPosition: f.posicao } : undefined} />
             </button>
           </li>
         ))}

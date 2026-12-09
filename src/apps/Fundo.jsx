@@ -33,11 +33,11 @@ export default function Fundo() {
         ? <p className="nota">Quando houver fotos no app Fotos, elas aparecem aqui para virar papel de parede.</p>
         : (
           <ul className="fundos">
-            {fotos.map((f) => (
+            {fotos.map((f, i) => (
               <li key={f.src}>
                 <button aria-pressed={fundo === f.src} className={fundo === f.src ? 'is-sel' : ''} onClick={() => setFundo(f.src)}>
                   <span className="fundos__amostra"><img src={f.src} alt="" /></span>
-                  <span>{f.legenda}</span>
+                  <span>Foto {i + 1}</span>
                 </button>
               </li>
             ))}
