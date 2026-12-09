@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { APPS, appPorId } from './apps'
 import { icones, IconeEmail, IconeGitHub, IconeLinkedIn } from './Icons'
 import Janela from './Janela'
-import { ClimaWidget, EstacaoWidget, MusicaWidget, TemaWidget } from './Widgets'
+import { ClimaWidget, MusicaWidget, TemaWidget } from './Widgets'
 import { perfil } from './data'
 import useRelogio from './useRelogio'
 import Avatar from './Avatar'
@@ -174,7 +174,6 @@ export default function Desktop({ tema, setTema, onBloquear, onJanelas }) {
         <aside className="widgets" aria-label="Widgets">
           <TemaWidget tema={tema} setTema={setTema} />
           <ClimaWidget />
-          <EstacaoWidget onAbrir={() => abrir('livebus')} />
           <MusicaWidget />
         </aside>
 

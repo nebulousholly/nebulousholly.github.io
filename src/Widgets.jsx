@@ -60,6 +60,8 @@ export function ClimaWidget() {
 import { useGps, useLinhas, previsoes, pedirLinha } from './gps'
 import { minhaEstacao, musica } from './data'
 
+// Guardado: fora da tela até a ponte do GPS (ponte/worker.js) estar publicada.
+// Para voltar, use <EstacaoWidget onAbrir={...} /> em Desktop.jsx e Mobile.jsx.
 export function EstacaoWidget({ onAbrir }) {
   const linhas = useLinhas()
   const { veiculos, aoVivo } = useGps()
