@@ -266,6 +266,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .sobre__numeros div { display: flex; flex-direction: column-reverse; }
 .sobre__numeros dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
 .sobre__numeros dt { font-size: 0.72rem; color: var(--tinta-2); }
+.sobre__numeros + h3 { margin-top: 1.4rem; }
 .competencias { margin: 0; display: grid; gap: 0.35rem; }
 .competencias div { display: grid; grid-template-columns: 130px 1fr; gap: 0.6rem; }
 .competencias dt { font-weight: 600; }
@@ -364,8 +365,8 @@ a.contato__linha:hover { border-color: var(--acento); }
 .mobile__grade .icone .app-icon { width: 56px; height: 56px; }
 .mobile__app { position: fixed; inset: 0; z-index: 100; background: var(--papel); color: var(--tinta); display: flex; flex-direction: column; animation: subir 0.22s ease-out both; }
 @keyframes subir { from { transform: translateY(4%); opacity: 0; } }
-.mobile__app header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--linha); background: #ECEBE7; }
-.mobile__app header h2 { font-size: 0.95rem; text-align: center; }
+.mobile__app > header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--linha); background: #ECEBE7; }
+.mobile__app > header h2 { font-size: 0.95rem; text-align: center; }
 .mobile__voltar { border: 0; background: none; color: var(--acento); font-weight: 600; padding: 0.3rem 0; }
 .mobile__conteudo { flex: 1; overflow: auto; padding: 1.1rem; }
 .mobile__conteudo:has(.term), .mobile__conteudo:has(.projetos) { padding: 0; }
@@ -839,4 +840,19 @@ a.contato__linha:hover { border-color: var(--acento); }
 .estudo__temas li { font-size: 0.72rem; padding: 0.18rem 0.6rem; border-radius: 999px; background: #F2F2EF; color: var(--tinta); }
 @container (max-width: 440px) {
   .estudo { flex-direction: column; gap: 0.7rem; }
+}
+
+/* Celular: a Lixeira encosta nas bordas sem passar da tela */
+.mobile__conteudo:has(.lx) { padding: 0; }
+.mobile__conteudo .lx { margin: 0; min-height: 100%; }
+@container (max-width: 520px) {
+  .lx__tabela th:first-child { width: auto; }
+  .lx__tabela th:nth-child(2) { width: 6.6rem; }
+  .lx__tabela th, .lx__tabela td { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .lx__tabela th { overflow: hidden; text-overflow: ellipsis; }
+}
+/* Celular: o painel do LiveBus tem altura limitada e o mapa ocupa o resto, sem buraco */
+@container (max-width: 720px) {
+  .lb { grid-template-rows: auto minmax(0, 1fr); }
+  .lb__painel { max-height: 42vh; }
 }
