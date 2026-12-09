@@ -120,7 +120,18 @@ export const idiomas = [
 
 // Fotos do app Fotos. Coloque os arquivos em public/fotos/ e liste aqui.
 // Exemplo: { src: './fotos/setup.jpg', legenda: 'Meu setup de estudos' }
-export const fotos = []
+export const fotos = [
+  { src: './fotos/01-lamen.jpg', legenda: 'Lámen' },
+  { src: './fotos/02-pelucias.jpg', legenda: 'Máquina de pelúcias' },
+  { src: './fotos/03-eu.jpg', legenda: 'Eu' },
+  { src: './fotos/04-estadio.jpg', legenda: 'Estádio antes do show' },
+  { src: './fotos/05-show.jpg', legenda: 'Show' },
+  { src: './fotos/06-lamen-karaage.jpg', legenda: 'Lámen e karaage' },
+  { src: './fotos/07-neon.jpg', legenda: 'Luz neon' },
+  { src: './fotos/08-fliperama.jpg', legenda: 'Fliperama' },
+  { src: './fotos/09-bebidas.jpg', legenda: 'Bebidas japonesas' },
+  { src: './fotos/10-predio.jpg', legenda: 'Prédio antigo' },
+]
 
 // Certificados e diplomas. Acrescente os cursos que você concluir.
 // Exemplo: { nome: 'Formação SQL', emissor: 'DIO', ano: 2025, link: 'https://...' }
